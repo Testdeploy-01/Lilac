@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <!-- Vibrant Premium Gradients for Lilac AI Concept -->
+    <linearGradient id="p-main" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E879F9" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="p-alt" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA" />
+      <stop offset="100%" stop-color="#A78BFA" />
+    </linearGradient>
+    <linearGradient id="p-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F472B6" />
+      <stop offset="100%" stop-color="#C084FC" />
+    </linearGradient>
+    <linearGradient id="p-inner2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="100%" stop-color="#F472B6" />
+    </linearGradient>
+    
+    <!-- Magical AI Glow Core -->
+    <filter id="coreGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g transform="translate(60, 60)">
+    
+    <!-- Layer 1: Diagonal Back Petals (Offset by 45 deg) -->
+    <ellipse cx="0" cy="-24" rx="16" ry="28" transform="rotate(45)" fill="url(#p-alt)" opacity="0.7"/>
+    <ellipse cx="0" cy="-24" rx="16" ry="28" transform="rotate(135)" fill="url(#p-main)" opacity="0.7"/>
+    <ellipse cx="0" cy="-24" rx="16" ry="28" transform="rotate(225)" fill="url(#p-alt)" opacity="0.7"/>
+    <ellipse cx="0" cy="-24" rx="16" ry="28" transform="rotate(315)" fill="url(#p-main)" opacity="0.7"/>
+
+    <!-- Layer 2: Main Cross Front Petals (Massive coverage) -->
+    <!-- Leaving a perfectly tailored 4-6px padding inside the 120px viewBox -->
+    <ellipse cx="0" cy="-28" rx="22" ry="28" fill="url(#p-main)" opacity="0.9"/>
+    <ellipse cx="0" cy="-28" rx="22" ry="28" transform="rotate(90)" fill="url(#p-alt)" opacity="0.9"/>
+    <ellipse cx="0" cy="-28" rx="22" ry="28" transform="rotate(180)" fill="url(#p-main)" opacity="0.9"/>
+    <ellipse cx="0" cy="-28" rx="22" ry="28" transform="rotate(270)" fill="url(#p-alt)" opacity="0.9"/>
+
+    <!-- Layer 3: Inner contrast petals for depth -->
+    <ellipse cx="0" cy="-14" rx="12" ry="18" fill="url(#p-inner)" opacity="0.85"/>
+    <ellipse cx="0" cy="-14" rx="12" ry="18" transform="rotate(90)" fill="url(#p-inner2)" opacity="0.85"/>
+    <ellipse cx="0" cy="-14" rx="12" ry="18" transform="rotate(180)" fill="url(#p-inner)" opacity="0.85"/>
+    <ellipse cx="0" cy="-14" rx="12" ry="18" transform="rotate(270)" fill="url(#p-inner2)" opacity="0.85"/>
+
+    <!-- Layer 4: AI Sparkle Core (4-pointed star) -->
+    <!-- Gives it the visual meaning of an advanced tech/AI tool -->
+    <path d="M 0 -22 L 4 -4 L 22 0 L 4 4 L 0 22 L -4 4 L -22 0 L -4 -4 Z" fill="#FFFFFF" filter="url(#coreGlow)"/>
+    <path d="M 0 -16 L 3 -3 L 16 0 L 3 3 L 0 16 L -3 3 L -16 0 L -3 -3 Z" fill="#FFFFFF"/>
+    
+    <circle cx="0" cy="0" r="4.5" fill="#FFFFFF"/>
+    <circle cx="0" cy="0" r="2" fill="#8B5CF6"/>
+  </g>
+</svg>

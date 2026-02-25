@@ -1,0 +1,1418 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lilac - สมองดวงที่สองของคุณ</title>
+  <meta name="description"
+    content="Lilac — AI ผู้ช่วยส่วนตัวสำหรับนักศึกษา รวมจัดการเรื่องเรียน การเงิน และชีวิตประจำวันในแอปเดียว">
+  <link rel="icon" type="image/svg+xml" href="lilac-logo.svg">
+  <link rel="apple-touch-icon" href="lilac-logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- พื้นหลังเคลื่อนไหว -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- กรอบอุปกรณ์มือถือ -->
+  <div class="mobile-frame">
+
+    <!-- ============================================ -->
+    <!--              หน้าจอเริ่มต้น                    -->
+    <!-- ============================================ -->
+    <div class="splash-screen" id="splashScreen">
+      <div class="splash-bg-glow"></div>
+      <div class="splash-content">
+        <div class="splash-logo">
+          <img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img">
+        </div>
+        <h1 class="splash-title">Lilac</h1>
+        <p class="splash-subtitle">Your AI Second Brain</p>
+        <div class="splash-loader">
+          <div class="splash-loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--            สไลด์แนะนำแอป                       -->
+    <!-- ============================================ -->
+    <div class="onboarding-screen" id="onboardingScreen">
+
+      <!-- สไลด์ 1: ยินดีต้อนรับ -->
+      <div class="onboard-slide active" data-slide="0">
+        <div class="onboard-illustration">
+          <div class="onboard-icon-circle welcome-circle">
+            <img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img">
+          </div>
+          <div class="onboard-float-icon float-1"><i class="fas fa-brain"></i></div>
+          <div class="onboard-float-icon float-2"><i class="fas fa-microphone"></i></div>
+          <div class="onboard-float-icon float-3"><i class="fas fa-keyboard"></i></div>
+        </div>
+        <h2 class="onboard-title">ยินดีต้อนรับสู่ Lilac</h2>
+        <p class="onboard-desc">AI ผู้ช่วยส่วนตัวที่จะเป็น "สมองดวงที่สอง" ของคุณ<br>แค่พูดหรือพิมพ์ Lilac
+          จะจัดการทุกอย่างให้</p>
+      </div>
+
+      <!-- สไลด์ 2: ฟีเจอร์ -->
+      <div class="onboard-slide" data-slide="1">
+        <div class="onboard-illustration">
+          <div class="onboard-feature-cards">
+            <div class="feature-mini-card feature-study">
+              <i class="fas fa-graduation-cap"></i>
+              <span>เรียน</span>
+            </div>
+            <div class="feature-mini-card feature-finance">
+              <i class="fas fa-wallet"></i>
+              <span>เงิน</span>
+            </div>
+            <div class="feature-mini-card feature-lifestyle">
+              <i class="fas fa-heart"></i>
+              <span>ไลฟ์สไตล์</span>
+            </div>
+          </div>
+        </div>
+        <h2 class="onboard-title">รวม 3 ฟังก์ชันในแอปเดียว</h2>
+        <p class="onboard-desc">จัดการเรื่องเรียน การเงิน และชีวิตประจำวัน<br>ไม่ต้องเปิดหลายแอป ประหยัดเวลา</p>
+      </div>
+
+      <!-- สไลด์ 3: วิธีการใช้งาน -->
+      <div class="onboard-slide" data-slide="2">
+        <div class="onboard-illustration">
+          <div class="onboard-chat-demo">
+            <div class="demo-bubble demo-user">
+              <i class="fas fa-user"></i>
+              <span>จ่ายค่าข้าวไป 60 บาท</span>
+            </div>
+            <div class="demo-bubble demo-ai">
+              <img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img"
+                style="width: 14px; height: 14px; margin-right: 4px;">
+              <span><i class="fas fa-circle-check"></i> บันทึกเรียบร้อย!</span>
+            </div>
+          </div>
+        </div>
+        <h2 class="onboard-title">ง่ายแค่พูดหรือพิมพ์</h2>
+        <p class="onboard-desc">ไม่ต้องกดหลายขั้นตอน AI เข้าใจทันที<br>จดจำ จัดหมวดหมู่ และแจ้งเตือนให้อัตโนมัติ</p>
+      </div>
+
+      <!-- จุดและปุ่ม -->
+      <div class="onboard-controls">
+        <div class="onboard-dots">
+          <span class="dot active" data-dot="0"></span>
+          <span class="dot" data-dot="1"></span>
+          <span class="dot" data-dot="2"></span>
+        </div>
+        <button class="onboard-btn" id="onboardBtn">
+          <span id="onboardBtnText">ถัดไป</span>
+          <i class="fas fa-arrow-right" id="onboardBtnIcon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--            ยืนยันตัวตน: OTP ทางโทรศัพท์         -->
+    <!-- ============================================ -->
+    <div class="auth-screen" id="authScreen">
+
+      <!-- ขั้นตอน 1: ใส่เบอร์โทรศัพท์ -->
+      <div class="auth-view active" id="phoneView">
+
+        <!-- จุดตกแต่งลอย -->
+        <div class="auth-decor">
+          <div class="auth-dot dot-1"></div>
+          <div class="auth-dot dot-2"></div>
+          <div class="auth-dot dot-3"></div>
+        </div>
+
+        <!-- เนื้อหาหลัก (กึ่งกลาง) -->
+        <div class="auth-content-center">
+
+          <!-- โลโก้พร้อมวงแหวน -->
+          <div class="auth-logo-section">
+            <div class="auth-logo-ring">
+              <div class="auth-logo"><img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img"></div>
+            </div>
+          </div>
+
+          <!-- ข้อความต้อนรับ -->
+          <div class="auth-welcome">
+            <h2>ยินดีต้อนรับ!</h2>
+            <p>ใส่เบอร์มือถือเพื่อเข้าใช้งาน</p>
+          </div>
+
+          <!-- ช่องใส่เบอร์โทรศัพท์ -->
+          <div class="phone-input-wrap">
+            <div class="phone-field">
+              <i class="fas fa-phone phone-field-icon"></i>
+              <input type="tel" id="phoneInput" placeholder="081 234 5678" maxlength="12" inputmode="numeric" autofocus>
+            </div>
+            <p class="phone-hint"><i class="fas fa-lock"></i> เบอร์ของคุณจะถูกเก็บเป็นความลับ</p>
+          </div>
+
+          <!-- ปุ่ม OTP -->
+          <button class="auth-submit-btn" id="requestOtpBtn" disabled>
+            <span>รับรหัส OTP</span>
+            <i class="fas fa-arrow-right"></i>
+          </button>
+
+        </div>
+
+        <!-- ส่วนล่าง -->
+        <div class="auth-bottom">
+          <div class="auth-divider"><span>หรือ</span></div>
+          <div class="social-login">
+            <button class="social-btn google-btn" title="Google" aria-label="เข้าสู่ระบบด้วย Google"><i
+                class="fab fa-google" aria-hidden="true"></i></button>
+            <button class="social-btn apple-btn" title="Apple" aria-label="เข้าสู่ระบบด้วย Apple"><i
+                class="fab fa-apple" aria-hidden="true"></i></button>
+            <button class="social-btn line-btn" title="LINE" aria-label="เข้าสู่ระบบด้วย LINE"><i class="fab fa-line"
+                aria-hidden="true"></i></button>
+          </div>
+          <p class="auth-terms">
+            ดำเนินการต่อ หมายความว่าคุณยอมรับ <a href="#">ข้อตกลง</a> และ <a href="#">ความเป็นส่วนตัว</a>
+          </p>
+        </div>
+      </div>
+
+      <!-- ขั้นตอน 2: ใส่รหัส OTP -->
+      <div class="auth-view" id="otpView">
+        <div class="auth-content-center">
+          <div class="auth-logo-section">
+            <div class="otp-icon-wrap"><i class="fas fa-envelope-open-text"></i></div>
+          </div>
+
+          <div class="auth-welcome">
+            <h2>ใส่รหัสยืนยัน</h2>
+            <p class="otp-sent-msg">เราส่งรหัส 6 หลักไปที่ <strong id="otpPhoneDisplay">081 234 5678</strong></p>
+          </div>
+
+          <p class="otp-error-msg" id="otpErrorMsg"><i class="fas fa-circle-exclamation"></i> รหัสไม่ถูกต้อง ลองอีกครั้ง
+          </p>
+
+          <div class="otp-input-area">
+            <div class="otp-boxes">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-otp="0" autofocus>
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-otp="1">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-otp="2">
+              <span class="otp-dash">–</span>
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-otp="3">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-otp="4">
+              <input type="text" maxlength="1" inputmode="numeric" class="otp-box" data-otp="5">
+            </div>
+          </div>
+
+          <button class="auth-submit-btn" id="verifyOtpBtn" disabled>
+            <span>ยืนยัน</span>
+            <i class="fas fa-check"></i>
+          </button>
+
+          <div class="otp-footer">
+            <p class="otp-timer">ขอรหัสใหม่ใน <span id="otpCountdown">30</span> วินาที</p>
+            <button class="resend-btn" id="resendOtpBtn" disabled>
+              <i class="fas fa-rotate-right"></i> ขอรหัสใหม่
+            </button>
+          </div>
+
+          <button class="back-to-phone" id="backToPhone">
+            <i class="fas fa-arrow-left"></i> ใช้เบอร์อื่น
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--         Success Screen (after OTP)            -->
+    <!-- ============================================ -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-content">
+        <div class="success-icon-wrap">
+          <i class="fas fa-check"></i>
+        </div>
+        <h2>เข้าสู่ระบบสำเร็จ!</h2>
+        <p>ยินดีต้อนรับกลับมา</p>
+        <div class="success-loader">
+          <div class="success-loader-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!--           แอปหลัก (ซ่อนไว้ตอนเริ่มต้น)         -->
+    <!-- ============================================ -->
+    <div class="app-main" id="appMain">
+
+      <!-- แถบสถานะ -->
+      <div class="status-bar">
+        <span class="status-time">17:30</span>
+        <div class="status-notch"></div>
+        <div class="status-icons">
+          <i class="fas fa-signal"></i>
+          <i class="fas fa-wifi"></i>
+          <i class="fas fa-battery-three-quarters"></i>
+        </div>
+      </div>
+
+      <!-- ส่วนหัว -->
+      <header class="app-header">
+        <div class="header-left">
+          <div class="logo-wrap">
+            <div class="logo-icon"><img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img"></div>
+            <div>
+              <h1 class="app-title">Lilac</h1>
+              <span class="app-tagline" id="headerTagline">Your Second Brain</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="user-tier premium-tier"><i class="fas fa-crown"></i> PRO</span>
+
+          <div class="notification-bell" aria-label="การแจ้งเตือน" role="button" tabindex="0">
+            <i class="fas fa-bell" aria-hidden="true"></i>
+            <span class="bell-dot"></span>
+          </div>
+
+          <!-- Profile Menu Wrapper -->
+          <div class="profile-menu-container">
+            <img src="https://ui-avatars.com/api/?name=U&background=B098EA&color=fff&rounded=true&bold=true&size=80"
+              alt="โปรไฟล์ผู้ใช้" class="profile-pic" id="profilePicBtn" role="button" tabindex="0"
+              aria-label="เมนูโปรไฟล์ผู้ใช้">
+
+            <!-- Dropdown Menu -->
+            <div class="profile-dropdown" id="profileDropdown">
+              <div class="dropdown-header">
+                <strong>User Account</strong>
+                <span>user@student.ac.th</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item">
+                <i class="fas fa-user"></i> บัญชีผู้ใช้
+              </a>
+              <a href="#" class="dropdown-item">
+                <i class="fas fa-gear"></i> การตั้งค่า
+              </a>
+              <a href="#" class="dropdown-item" id="darkModeItem">
+                <i class="fas fa-moon"></i> โหมดกลางคืน
+                <div class="toggle-switch" id="darkModeToggle"></div>
+              </a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="dropdown-item text-danger" id="logoutBtn">
+                <i class="fas fa-arrow-right-from-bracket"></i> ออกจากระบบ
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ✦ Notification Panel ✦ -->
+      <div class="notification-panel" id="notificationPanel">
+        <div class="notif-header">
+          <h3><i class="fas fa-bell"></i> การแจ้งเตือน</h3>
+          <span class="notif-count">4</span>
+        </div>
+        <div class="notif-list">
+          <div class="notif-item unread urgent-notif">
+            <div class="notif-icon"><i class="fas fa-fire"></i></div>
+            <div class="notif-info">
+              <strong>รายงานวิจัย Renaissance ต้องส่งวันนี้!</strong>
+              <p>เหลือเวลาอีก 4 ชม. 30 นาที</p>
+            </div>
+            <span class="notif-time">30 นาที</span>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-icon" style="background:var(--cat-general-bg);color:var(--cat-general)"><i
+                class="fas fa-bell"></i></div>
+            <div class="notif-info">
+              <strong>ปลุกก่อนเรียน 1 ชม.</strong>
+              <p>คาบ ประวัติศาสตร์ศิลปะ 10:00 น.</p>
+            </div>
+            <span class="notif-time">1 ชม.</span>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:var(--cat-finance-bg);color:var(--cat-finance)"><i
+                class="fas fa-wallet"></i></div>
+            <div class="notif-info">
+              <strong>งบวันนี้เหลือ ฿150</strong>
+              <p>ใช้ไปแล้ว ฿60 จากงบรายวัน</p>
+            </div>
+            <span class="notif-time">2 ชม.</span>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon" style="background:var(--primary-light);color:var(--primary-dark)"><i
+                class="fas fa-user-group"></i></div>
+            <div class="notif-info">
+              <strong>นัดเพื่อนทำงานกลุ่ม พรุ่งนี้</strong>
+              <p>18:00 น. · ร้านกาแฟ</p>
+            </div>
+            <span class="notif-time">เมื่อวาน</span>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- ============================================ -->
+      <!--              TAB: HOME (หน้าแรก)              -->
+      <!-- ============================================ -->
+      <div class="tab-content active" id="tab-home">
+        <div class="page-scroll">
+
+          <!-- ✦ AI Greeting Banner ✦ -->
+          <div class="ai-greeting-banner" id="aiGreetingBanner">
+            <div class="greeting-glow"></div>
+            <div class="greeting-content">
+              <div class="greeting-avatar">
+                <img src="lilac-logo.svg?v=3" alt="Lilac" class="app-logo-img">
+                <span class="avatar-status-dot"></span>
+              </div>
+              <div class="greeting-text">
+                <h2 id="homeGreetingText">สวัสดีตอนเช้าค่ะ! ☀️</h2>
+                <p id="homeGreetingSub">วันนี้มี <strong>2 คาบ</strong> · งานด่วน <strong>1</strong> · งบเหลือ
+                  <strong>฿90</strong>
+                </p>
+              </div>
+            </div>
+            <div class="greeting-stats-row">
+              <div class="greeting-stat" data-nav="study">
+                <i class="fas fa-graduation-cap"></i>
+                <span>เรียน 2 คาบ</span>
+              </div>
+              <div class="greeting-stat urgent" data-nav="study">
+                <i class="fas fa-fire"></i>
+                <span>ด่วน 1</span>
+              </div>
+              <div class="greeting-stat" data-nav="finance">
+                <i class="fas fa-wallet"></i>
+                <span>เหลือ ฿90</span>
+              </div>
+              <div class="greeting-stat" data-nav="lifestyle">
+                <i class="fas fa-bell"></i>
+                <span>เตือน 2</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ Quick Actions Strip (AI-Powered) ✦ -->
+          <div class="home-quick-actions">
+            <button class="home-qa-chip primary-chip" id="homeQaTalk">
+              <i class="fas fa-microphone"></i>
+              <span>พูดกับ AI</span>
+            </button>
+            <button class="home-qa-chip" id="homeQaExpense">
+              <i class="fas fa-receipt"></i>
+              <span>เพิ่มรายจ่าย</span>
+            </button>
+            <button class="home-qa-chip" id="homeQaTask">
+              <i class="fas fa-list-check"></i>
+              <span>เพิ่มงาน</span>
+            </button>
+            <button class="home-qa-chip" id="homeQaRemind">
+              <i class="fas fa-bell"></i>
+              <span>ตั้งเตือน</span>
+            </button>
+          </div>
+
+          <!-- ✦ AI Smart Timeline ✦ -->
+          <div class="ai-smart-timeline">
+            <div class="section-header-inline">
+              <h3><i class="fas fa-timeline"></i> วันนี้ของคุณ</h3>
+              <span class="ai-badge"><i class="fas fa-brain"></i> AI จัดให้</span>
+            </div>
+
+            <!-- Event 1: Most urgent -->
+            <div class="smart-tl-item urgent-item" data-nav="study">
+              <div class="smart-tl-time">
+                <span class="smart-tl-hour">10:00</span>
+              </div>
+              <div class="smart-tl-indicator">
+                <div class="smart-tl-dot pulse-dot"></div>
+                <div class="smart-tl-line"></div>
+              </div>
+              <div class="smart-tl-card">
+                <div class="smart-tl-icon" style="background:#EDE7F6;color:#7E57C2">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="smart-tl-info">
+                  <strong>เรียน ประวัติศาสตร์ศิลปะ</strong>
+                  <p><i class="fas fa-location-dot"></i> ห้อง A301 · อ.วิภา</p>
+                </div>
+                <span class="smart-tl-badge soon-badge"><i class="fas fa-clock"></i> อีก 30 นาที</span>
+              </div>
+            </div>
+
+            <!-- Event 2: Deadline -->
+            <div class="smart-tl-item" data-nav="study">
+              <div class="smart-tl-time">
+                <span class="smart-tl-hour">18:00</span>
+              </div>
+              <div class="smart-tl-indicator">
+                <div class="smart-tl-dot"></div>
+                <div class="smart-tl-line"></div>
+              </div>
+              <div class="smart-tl-card">
+                <div class="smart-tl-icon" style="background:#FFEBEE;color:#E53935">
+                  <i class="fas fa-file-lines"></i>
+                </div>
+                <div class="smart-tl-info">
+                  <strong>ส่งรายงานวิจัย Renaissance</strong>
+                  <p><i class="fas fa-hourglass-half"></i> เหลือเวลาอีก 2 ชม. 30 นาที</p>
+                </div>
+                <span class="smart-tl-badge urgent-badge"><i class="fas fa-fire"></i> ด่วน</span>
+              </div>
+            </div>
+
+            <!-- Event 3: Reminder -->
+            <div class="smart-tl-item" data-nav="lifestyle">
+              <div class="smart-tl-time">
+                <span class="smart-tl-hour">23:59</span>
+              </div>
+              <div class="smart-tl-indicator">
+                <div class="smart-tl-dot"></div>
+              </div>
+              <div class="smart-tl-card">
+                <div class="smart-tl-icon" style="background:#E8F5E9;color:#43A047">
+                  <i class="fas fa-bolt"></i>
+                </div>
+                <div class="smart-tl-info">
+                  <strong>จ่ายบิลค่าไฟ</strong>
+                  <p><i class="fas fa-circle-exclamation"></i> ต้องจ่ายภายในวันนี้</p>
+                </div>
+                <span class="smart-tl-badge alert-badge"><i class="fas fa-triangle-exclamation"></i> วันนี้</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ AI Insights (Proactive Recommendations) ✦ -->
+          <div class="ai-insights-section">
+            <div class="section-header-inline">
+              <h3><i class="fas fa-sparkles"></i> Lilac แนะนำ</h3>
+              <span class="ai-badge"><i class="fas fa-brain"></i> AI</span>
+            </div>
+            <div class="insight-cards-scroll">
+              <div class="insight-card urgent-insight" data-nav="study">
+                <div class="insight-icon"><i class="fas fa-file-lines"></i></div>
+                <strong>ยังไม่ได้ส่งรายงาน</strong>
+                <p>Renaissance — เหลืออีก 4 ชม.</p>
+                <span class="insight-action">ดูงาน →</span>
+              </div>
+              <div class="insight-card finance-insight" data-nav="finance">
+                <div class="insight-icon"><i class="fas fa-chart-line"></i></div>
+                <strong>สัปดาห์นี้ใช้เกินงบ</strong>
+                <p>รายจ่ายเดินทางเพิ่ม 40%</p>
+                <span class="insight-action">ดูกราฟ →</span>
+              </div>
+              <div class="insight-card general-insight">
+                <div class="insight-icon"><i class="fas fa-lightbulb"></i></div>
+                <strong>พรุ่งนี้ สอบแคลฯ</strong>
+                <p>เริ่มอ่านบทที่ 4-5 ได้แล้ว</p>
+                <span class="insight-action">เพิ่มงาน →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ Compact Finance Summary ✦ -->
+          <div class="home-finance-compact" data-nav="finance">
+            <div class="finance-compact-header">
+              <div class="finance-compact-left">
+                <i class="fas fa-wallet"></i>
+                <strong>งบวันนี้</strong>
+              </div>
+              <span class="finance-compact-amount">฿90 <small>/ ฿150</small></span>
+            </div>
+            <div class="finance-compact-bar">
+              <div class="finance-compact-fill" style="width: 40%"></div>
+            </div>
+            <div class="finance-compact-recent">
+              <div class="recent-tx">
+                <i class="fas fa-utensils" style="color:var(--cat-finance)"></i>
+                <span>ข้าวสารพัดช่าง</span>
+                <strong>-฿60</strong>
+              </div>
+              <div class="recent-tx">
+                <i class="fas fa-bus" style="color:#5C6BC0"></i>
+                <span>ค่ารถเมล์</span>
+                <strong>-฿15</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+
+      <!-- ============================================ -->
+      <!--             TAB: STUDY (เรียน)                -->
+      <!-- ============================================ -->
+      <div class="tab-content" id="tab-study">
+        <div class="page-scroll">
+
+
+
+          <!-- ✦ Quick Action Grid ✦ -->
+          <div class="quick-action-grid">
+            <button class="qa-btn" id="qaAddTask" data-type="task">
+              <div class="qa-icon study-icon"><i class="fas fa-plus"></i></div>
+              <span>เพิ่มงาน</span>
+            </button>
+            <button class="qa-btn" id="qaSchedule">
+              <div class="qa-icon" style="background:var(--cat-general-bg);color:var(--cat-general)"><i
+                  class="fas fa-calendar-week"></i></div>
+              <span>ตาราง</span>
+            </button>
+            <button class="qa-btn" id="qaNote">
+              <div class="qa-icon" style="background:#FFF3E0;color:var(--accent-gold)"><i
+                  class="fas fa-pen-to-square"></i></div>
+              <span>โน้ต</span>
+            </button>
+            <button class="qa-btn" id="qaCourses">
+              <div class="qa-icon" style="background:var(--primary-light);color:var(--primary-dark)"><i
+                  class="fas fa-book"></i></div>
+              <span>วิชา</span>
+            </button>
+          </div>
+
+          <!-- ✦ 1. Lilac Summary (AI Notes) ✦ -->
+          <div class="lilac-summary-section">
+            <div class="section-header-inline">
+              <h3><i class="fas fa-brain"></i> Lilac Summary</h3>
+              <span class="ai-badge"><i class="fas fa-sparkles"></i> AI</span>
+            </div>
+
+            <div class="ai-note-card premium-glow">
+              <div class="ai-note-icon">
+                <img src="lilac-logo.svg?v=3" alt="Lilac" class="app-logo-img">
+              </div>
+              <div class="ai-note-text">
+                <p><strong>สรุปสำหรับวันนี้:</strong> คุณมีเรียน 2 คาบ และมีรายงานวิจัยที่ต้องส่งภายในเย็นนี้เวลา 18:00
+                  น. อย่าลืมเผื่อเวลาทำด้วยนะคะ 😊</p>
+                <div class="ai-note-tags">
+                  <span class="ai-tag"><i class="fas fa-bolt"></i> งานด่วน 1</span>
+                  <span class="ai-tag"><i class="fas fa-book"></i> เรียน 2</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ 2. Up Next (สิ่งที่กำลังจะเกิดขึ้น) ✦ -->
+          <div class="up-next-section">
+            <div class="section-header-inline">
+              <h3><i class="fas fa-forward-step"></i> Up Next</h3>
+            </div>
+
+            <div class="up-next-grid">
+              <!-- Next Class -->
+              <div class="up-next-card course-next subject-art subj-border">
+                <div class="up-next-badge subj-badge">คาบต่อไป 10:00</div>
+                <h4>ประวัติศาสตร์ศิลปะ</h4>
+                <p><i class="fas fa-location-dot"></i> ห้อง A301 · อ.วิภา</p>
+              </div>
+              <!-- Nearest Deadline -->
+              <div class="up-next-card deadline-next subject-art subj-border">
+                <div class="up-next-badge alert">ส่งวันนี้ 18:00</div>
+                <h4>รายงานวิจัย Renaissance</h4>
+                <p><i class="fas fa-clock"></i> เหลือ 4 ชม. 30 นาที</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ 2.5 Today's Schedule Timeline ✦ -->
+          <div class="schedule-section">
+            <div class="section-header-inline">
+              <h3><i class="fas fa-calendar-day"></i> ตารางวันนี้</h3>
+              <span class="today-label">พฤ. 18 มี.ค.</span>
+            </div>
+            <div class="schedule-timeline">
+              <div class="schedule-now-line" style="top: 35%"><span class="now-label">ตอนนี้</span></div>
+              <div class="schedule-slot">
+                <div class="slot-time">08:00</div>
+                <div class="slot-block subject-eng">
+                  <strong>การเขียนภาษาอังกฤษ</strong>
+                  <p><i class="fas fa-location-dot"></i> ห้อง B204 · อ.สมศักดิ์</p>
+                </div>
+              </div>
+              <div class="schedule-slot">
+                <div class="slot-time">09:00</div>
+                <div class="slot-empty"></div>
+              </div>
+              <div class="schedule-slot">
+                <div class="slot-time">10:00</div>
+                <div class="slot-block subject-art active-class">
+                  <strong>ประวัติศาสตร์ศิลปะ</strong>
+                  <p><i class="fas fa-location-dot"></i> ห้อง A301 · อ.วิภา</p>
+                  <span class="slot-badge"><i class="fas fa-circle"></i> กำลังเรียน</span>
+                </div>
+              </div>
+              <div class="schedule-slot">
+                <div class="slot-time">11:00</div>
+                <div class="slot-empty"></div>
+              </div>
+              <div class="schedule-slot">
+                <div class="slot-time">12:00</div>
+                <div class="slot-empty lunch-slot"><i class="fas fa-utensils"></i> พักเที่ยง</div>
+              </div>
+              <div class="schedule-slot">
+                <div class="slot-time">13:00</div>
+                <div class="slot-block subject-calc">
+                  <strong>แคลคูลัส 2</strong>
+                  <p><i class="fas fa-location-dot"></i> ห้อง C105 · อ.ประเสริฐ</p>
+                </div>
+              </div>
+              <div class="schedule-slot">
+                <div class="slot-time">14:00</div>
+                <div class="slot-empty"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ 3. All Tasks (งานทั้งหมด) ✦ -->
+          <div class="tasks-section">
+            <div class="section-header-inline">
+              <h3><i class="fas fa-list-check"></i> งานทั้งหมด</h3>
+              <button class="filter-btn" aria-label="ตัวกรองงาน"><i class="fas fa-sliders-h"
+                  aria-hidden="true"></i></button>
+            </div>
+
+            <div class="task-compact-list">
+              <!-- Urgent Task in List -->
+              <div class="task-compact-item urgent subject-art subj-border">
+                <button class="task-checkbox" aria-label="ทำเครื่องหมายว่าเสร็จแล้ว">
+                  <i class="far fa-circle" aria-hidden="true"></i>
+                </button>
+                <div class="task-compact-info">
+                  <h4>รายงานวิจัย Renaissance</h4>
+                  <div class="task-compact-meta">
+                    <span class="task-course-tag subj-tag">ประวัติศาสตร์ศิลปะ</span>
+                    <span class="task-due-text urgent"><i class="fas fa-fire"></i> วันนี้ 18:00</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Normal Task -->
+              <div class="task-compact-item subject-calc subj-border">
+                <button class="task-checkbox" aria-label="ทำเครื่องหมายว่าเสร็จแล้ว">
+                  <i class="far fa-circle" aria-hidden="true"></i>
+                </button>
+                <div class="task-compact-info">
+                  <h4>แบบฝึกหัดแคลคูลัส บทที่ 5</h4>
+                  <div class="task-compact-meta">
+                    <span class="task-course-tag subj-tag">แคลคูลัส 2</span>
+                    <span class="task-due-text">พรุ่งนี้</span>
+                  </div>
+                </div>
+                <span class="task-days-badge">2 วัน</span>
+              </div>
+
+              <!-- Done Task -->
+              <div class="task-compact-item done subject-eng subj-border">
+                <button class="task-checkbox checked" aria-label="ทำเครื่องหมายว่ายังไม่เสร็จ">
+                  <i class="fas fa-circle-check" aria-hidden="true"></i>
+                </button>
+                <div class="task-compact-info">
+                  <h4>Essay: English Writing</h4>
+                  <div class="task-compact-meta">
+                    <span class="task-course-tag subj-tag">การเขียนภาษาอังกฤษ</span>
+                    <span class="task-due-text done">ส่งแล้ว</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ✦ Course Cards ✦ -->
+          <div class="courses-section">
+            <div class="section-header-inline">
+              <h3><i class="fas fa-book"></i> วิชาทั้งหมด</h3>
+              <span class="card-badge">3 วิชา</span>
+            </div>
+            <div class="course-cards-scroll">
+              <div class="course-card subject-art">
+                <div class="course-card-header">
+                  <div class="course-icon subj-icon"><i class="fas fa-palette"></i></div>
+                  <span class="course-badge subj-badge">อ. 10:00</span>
+                </div>
+                <h4>ประวัติศาสตร์ศิลปะ</h4>
+                <p>อ.วิภา · ห้อง A301</p>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar">
+                    <div class="course-fill" style="width:67%"></div>
+                  </div>
+                  <span class="course-progress-text">2/3 งาน</span>
+                </div>
+              </div>
+              <div class="course-card subject-calc">
+                <div class="course-card-header">
+                  <div class="course-icon subj-icon"><i class="fas fa-square-root-variable"></i></div>
+                  <span class="course-badge subj-badge">พ. 13:00</span>
+                </div>
+                <h4>แคลคูลัส 2</h4>
+                <p>อ.ประเสริฐ · ห้อง C105</p>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar">
+                    <div class="course-fill" style="width:40%"></div>
+                  </div>
+                  <span class="course-progress-text">2/5 งาน</span>
+                </div>
+              </div>
+              <div class="course-card subject-eng">
+                <div class="course-card-header">
+                  <div class="course-icon subj-icon"><i class="fas fa-language"></i></div>
+                  <span class="course-badge subj-badge">อ. 08:00</span>
+                </div>
+                <h4>การเขียนภาษาอังกฤษ</h4>
+                <p>อ.สมศักดิ์ · ห้อง B204</p>
+                <div class="course-progress-wrap">
+                  <div class="course-progress-bar">
+                    <div class="course-fill" style="width:100%"></div>
+                  </div>
+                  <span class="course-progress-text">1/1 งาน</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!--            TAB: FINANCE (เงิน)                -->
+      <!-- ============================================ -->
+      <div class="tab-content" id="tab-finance">
+        <div class="page-scroll">
+
+
+
+
+
+          <!-- AI Spending Insight -->
+          <div class="tab-ai-insight-chip">
+            <i class="fas fa-lightbulb"></i>
+            <span>สัปดาห์นี้ค่าเดินทางสูงขึ้น 40% — ลองใช้รถเมล์แทนแท็กซี่ดูนะคะ</span>
+          </div>
+
+          <!-- ภาพรวมยอดเงิน -->
+          <div class="finance-overview-card">
+            <div class="balance-row">
+              <div class="balance-item">
+                <span class="balance-label"><i class="fas fa-arrow-down"></i> รายรับเดือนนี้</span>
+                <span class="balance-value income-value">+฿5,000</span>
+              </div>
+              <div class="balance-divider"></div>
+              <div class="balance-item">
+                <span class="balance-label"><i class="fas fa-arrow-up"></i> รายจ่ายเดือนนี้</span>
+                <span class="balance-value expense-value">-฿3,240</span>
+              </div>
+            </div>
+            <div class="balance-remaining">
+              <span>คงเหลือ</span>
+              <span class="remaining-value">฿1,760</span>
+            </div>
+            <div class="budget-progress">
+              <div class="budget-bar">
+                <div class="budget-fill" style="width: 65%"></div>
+              </div>
+              <span class="budget-text">ใช้งบไปแล้ว 65%</span>
+            </div>
+          </div>
+
+          <!-- งบประมาณรายวัน -->
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-calendar-day"></i> งบวันนี้</h3>
+              <span class="daily-budget-badge">฿150</span>
+            </div>
+            <div class="daily-budget-bar">
+              <div class="daily-fill" style="width: 40%"></div>
+            </div>
+            <p class="daily-budget-note"><i class="fas fa-circle-info"></i> ใช้ไปแล้ว ฿60 จากงบ ฿150 วันนี้</p>
+          </div>
+
+          <!-- ✦ Spending Chart ✦ -->
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-chart-pie"></i> สัดส่วนรายจ่าย</h3>
+              <span class="card-badge">เดือนนี้</span>
+            </div>
+            <div class="chart-container">
+              <div class="donut-wrap">
+                <div class="donut-chart"></div>
+                <div class="donut-center">
+                  <span class="donut-total">฿3,240</span>
+                  <span class="donut-label">ทั้งหมด</span>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item"><span class="legend-dot" style="background:#E17055"></span><span
+                    class="legend-name">อาหาร</span><span class="legend-val">฿1,168 (36%)</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#6C5CE7"></span><span
+                    class="legend-name">เดินทาง</span><span class="legend-val">฿519 (16%)</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#00B894"></span><span
+                    class="legend-name">เครื่องดื่ม</span><span class="legend-val">฿649 (20%)</span></div>
+                <div class="legend-item"><span class="legend-dot" style="background:#A9A6BE"></span><span
+                    class="legend-name">อื่นๆ</span><span class="legend-val">฿904 (28%)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ Weekly Spending ✦ -->
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-chart-bar"></i> รายจ่ายรายสัปดาห์</h3>
+            </div>
+            <div class="weekly-chart">
+              <div class="week-bar-group">
+                <div class="week-bar-wrap">
+                  <div class="week-bar" style="height:60%"><span class="week-bar-val">฿420</span></div>
+                </div><span class="week-label">จ.</span>
+              </div>
+              <div class="week-bar-group">
+                <div class="week-bar-wrap">
+                  <div class="week-bar" style="height:85%"><span class="week-bar-val">฿595</span></div>
+                </div><span class="week-label">อ.</span>
+              </div>
+              <div class="week-bar-group">
+                <div class="week-bar-wrap">
+                  <div class="week-bar" style="height:45%"><span class="week-bar-val">฿315</span></div>
+                </div><span class="week-label">พ.</span>
+              </div>
+              <div class="week-bar-group active-bar">
+                <div class="week-bar-wrap">
+                  <div class="week-bar" style="height:30%"><span class="week-bar-val">฿75</span></div>
+                </div><span class="week-label">พฤ.</span>
+              </div>
+              <div class="week-bar-group">
+                <div class="week-bar-wrap">
+                  <div class="week-bar empty" style="height:5%"></div>
+                </div><span class="week-label">ศ.</span>
+              </div>
+              <div class="week-bar-group">
+                <div class="week-bar-wrap">
+                  <div class="week-bar empty" style="height:5%"></div>
+                </div><span class="week-label">ส.</span>
+              </div>
+              <div class="week-bar-group">
+                <div class="week-bar-wrap">
+                  <div class="week-bar empty" style="height:5%"></div>
+                </div><span class="week-label">อา.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- รายการล่าสุด -->
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-clock-rotate-left"></i> รายการล่าสุด</h3>
+            </div>
+            <div class="transaction-list">
+              <div class="transaction-item">
+                <div class="trans-icon food-trans"><i class="fas fa-utensils"></i></div>
+                <div class="trans-info">
+                  <strong>ค่าข้าวสารพัดช่าง</strong>
+                  <p>อาหาร · วันนี้ 09:45</p>
+                </div>
+                <span class="trans-amount expense">-฿60</span>
+              </div>
+              <div class="transaction-item">
+                <div class="trans-icon transport-trans"><i class="fas fa-bus"></i></div>
+                <div class="trans-info">
+                  <strong>ค่ารถเมล์ไปมหาลัย</strong>
+                  <p>ค่าเดินทาง · วันนี้ 08:30</p>
+                </div>
+                <span class="trans-amount expense">-฿15</span>
+              </div>
+              <div class="transaction-item">
+                <div class="trans-icon coffee-trans"><i class="fas fa-mug-hot"></i></div>
+                <div class="trans-info">
+                  <strong>ลาเต้เย็น</strong>
+                  <p>เครื่องดื่ม · เมื่อวาน 14:20</p>
+                </div>
+                <span class="trans-amount expense">-฿65</span>
+              </div>
+              <div class="transaction-item">
+                <div class="trans-icon income-trans"><i class="fas fa-hand-holding-dollar"></i></div>
+                <div class="trans-info">
+                  <strong>แม่โอนให้</strong>
+                  <p>รายรับ · 18 ก.พ.</p>
+                </div>
+                <span class="trans-amount income">+฿5,000</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!--         TAB: LIFESTYLE (ไลฟ์สไตล์)            -->
+      <!-- ============================================ -->
+      <div class="tab-content" id="tab-lifestyle">
+        <div class="page-scroll">
+
+
+
+
+
+          <!-- AI Auto-Track Suggestion -->
+          <div class="tab-ai-insight-chip">
+            <i class="fas fa-robot"></i>
+            <span>วันนี้ตื่น 7 โมงไหมคะ? 🌅 กดเพื่อเช็คอิน — <strong style="color:var(--primary);cursor:pointer">ใช่
+                ตื่นแล้ว ✓</strong></span>
+          </div>
+
+
+
+          <!-- การแจ้งเตือนที่กำลังจะถึง -->
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-bell"></i> แจ้งเตือนที่กำลังจะถึง</h3>
+            </div>
+            <div class="reminder-list">
+              <div class="reminder-item alert-reminder">
+                <div class="reminder-icon"><i class="fas fa-bolt"></i></div>
+                <div class="reminder-info">
+                  <strong>จ่ายบิลค่าไฟ</strong>
+                  <p><i class="fas fa-clock"></i> วันนี้ · ก่อน 23:59 น.</p>
+                </div>
+                <span class="task-badge urgent-badge"><i class="fas fa-fire"></i> ด่วน</span>
+              </div>
+              <div class="reminder-item">
+                <div class="reminder-icon" style="background:var(--cat-study-bg);color:var(--cat-study)"><i
+                    class="fas fa-user-group"></i></div>
+                <div class="reminder-info">
+                  <strong>นัดเพื่อนทำงานกลุ่ม</strong>
+                  <p><i class="fas fa-clock"></i> พรุ่งนี้ 18:00 น. · ร้านกาแฟ</p>
+                </div>
+                <span class="task-badge normal-badge">พรุ่งนี้</span>
+              </div>
+              <div class="reminder-item">
+                <div class="reminder-icon" style="background:#FFF3E0;color:var(--accent-gold)"><i
+                    class="fas fa-phone"></i>
+                </div>
+                <div class="reminder-info">
+                  <strong>โทรหาแม่</strong>
+                  <p><i class="fas fa-clock"></i> ทุกวันอาทิตย์ 20:00 น.</p>
+                </div>
+                <span class="task-badge recurring-badge"><i class="fas fa-repeat"></i>
+                  ประจำ</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- บันทึกย่อ -->
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-note-sticky"></i> บันทึกจิปาถะ</h3>
+              <span class="card-badge"><i class="fas fa-sparkles"></i> AI จดให้</span>
+            </div>
+            <div class="memo-list">
+              <div class="memo-item">
+                <div class="memo-color" style="background:var(--primary)"></div>
+                <div class="memo-text">
+                  <p>"รหัส WiFi หอพัก: DORM-2569-PASS"</p>
+                  <span class="note-meta"><i class="fas fa-microphone"></i> บันทึกเสียง · 10 ก.พ.</span>
+                </div>
+              </div>
+              <div class="memo-item">
+                <div class="memo-color" style="background:var(--cat-finance)"></div>
+                <div class="memo-text">
+                  <p>"เลขพัสดุ: TH38291038472 (เคสมือถือ)"</p>
+                  <span class="note-meta"><i class="fas fa-keyboard"></i> พิมพ์บันทึก · 17 ก.พ.</span>
+                </div>
+              </div>
+              <div class="memo-item">
+                <div class="memo-color" style="background:var(--cat-general)"></div>
+                <div class="memo-text">
+                  <p>"ขนาดเสื้อที่แม่ใส่: L (ซื้อฝากวันเกิด)"</p>
+                  <span class="note-meta"><i class="fas fa-keyboard"></i> พิมพ์บันทึก · 5 ก.พ.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ปลุก/ตารางเวลา -->
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-clock"></i> ตั้งปลุกอัจฉริยะ</h3>
+            </div>
+            <div class="alarm-list">
+              <div class="alarm-item active-alarm">
+                <div class="alarm-info">
+                  <strong>ปลุกก่อนเรียน 1 ชม.</strong>
+                  <p><i class="fas fa-repeat"></i> ทุกวันที่มีคาบ · สร้างโดย AI</p>
+                </div>
+                <div class="alarm-toggle on">
+                  <div class="toggle-dot"></div>
+                </div>
+              </div>
+              <div class="alarm-item">
+                <div class="alarm-info">
+                  <strong>เตือนจ่ายค่าหอ</strong>
+                  <p><i class="fas fa-calendar"></i> ทุกวันที่ 1 ของเดือน</p>
+                </div>
+                <div class="alarm-toggle on">
+                  <div class="toggle-dot"></div>
+                </div>
+              </div>
+              <div class="alarm-item">
+                <div class="alarm-info">
+                  <strong>เตือนออกกำลังกาย</strong>
+                  <p><i class="fas fa-calendar"></i> จ.-ศ. เวลา 18:00 น.</p>
+                </div>
+                <div class="alarm-toggle off">
+                  <div class="toggle-dot"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!--            TAB: PROFILE (โปรไฟล์)             -->
+      <!-- ============================================ -->
+      <div class="tab-content" id="tab-profile">
+        <div class="page-scroll">
+          <div class="profile-hero">
+            <div class="profile-avatar-lg">
+              <img src="https://ui-avatars.com/api/?name=U&background=B098EA&color=fff&rounded=true&bold=true&size=200"
+                alt="โปรไฟล์">
+              <span class="profile-pro"><i class="fas fa-crown"></i> PRO</span>
+            </div>
+            <h2 class="profile-name">User Account</h2>
+            <p class="profile-email">user@student.ac.th</p>
+            <p class="profile-phone"><i class="fas fa-phone"></i> 081 234 5678</p>
+          </div>
+          <div class="profile-stats">
+            <div class="pstat-card">
+              <div class="pstat-icon study-icon"><i class="fas fa-check-circle"></i></div><span
+                class="pstat-num">24</span><span class="pstat-lbl">งานเสร็จ</span>
+            </div>
+            <div class="pstat-card">
+              <div class="pstat-icon finance-icon"><i class="fas fa-calendar-check"></i></div><span
+                class="pstat-num">15</span><span class="pstat-lbl">วันใช้งาน</span>
+            </div>
+            <div class="pstat-card">
+              <div class="pstat-icon general-icon"><i class="fas fa-brain"></i></div><span
+                class="pstat-num">42</span><span class="pstat-lbl">บันทึก</span>
+            </div>
+          </div>
+          <div class="content-card">
+            <div class="card-header">
+              <h3><i class="fas fa-gear"></i> การตั้งค่า</h3>
+            </div>
+            <div class="settings-list">
+              <div class="settings-item">
+                <div class="settings-icon"><i class="fas fa-user-pen"></i></div>
+                <div class="settings-info"><strong>แก้ไขโปรไฟล์</strong>
+                  <p>ชื่อ, รูปภาพ, เบอร์โทร</p>
+                </div><i class="fas fa-chevron-right settings-arrow"></i>
+              </div>
+              <div class="settings-item">
+                <div class="settings-icon"><i class="fas fa-university"></i></div>
+                <div class="settings-info"><strong>ข้อมูลการศึกษา</strong>
+                  <p>มหาวิทยาลัย, คณะ, ชั้นปี</p>
+                </div><i class="fas fa-chevron-right settings-arrow"></i>
+              </div>
+              <div class="settings-item">
+                <div class="settings-icon"><i class="fas fa-bell"></i></div>
+                <div class="settings-info"><strong>การแจ้งเตือน</strong>
+                  <p>เวลา, สไตล์ แจ้งเตือน</p>
+                </div><i class="fas fa-chevron-right settings-arrow"></i>
+              </div>
+              <div class="settings-item">
+                <div class="settings-icon"><i class="fas fa-palette"></i></div>
+                <div class="settings-info"><strong>ธีมและการแสดงผล</strong>
+                  <p>โหมดกลางคืน, ขนาดตัวอักษร</p>
+                </div><i class="fas fa-chevron-right settings-arrow"></i>
+              </div>
+              <div class="settings-item">
+                <div class="settings-icon"><i class="fas fa-shield-halved"></i></div>
+                <div class="settings-info"><strong>ความเป็นส่วนตัว</strong>
+                  <p>ข้อมูลส่วนบุคคล, การเข้าถึง</p>
+                </div><i class="fas fa-chevron-right settings-arrow"></i>
+              </div>
+              <div class="settings-item">
+                <div class="settings-icon"><i class="fas fa-circle-question"></i></div>
+                <div class="settings-info"><strong>ช่วยเหลือ & ความเห็น</strong>
+                  <p>FAQ, ติดต่อเรา</p>
+                </div><i class="fas fa-chevron-right settings-arrow"></i>
+              </div>
+            </div>
+          </div>
+          <div class="profile-version"><img src="lilac-logo.svg?v=3" alt="Lilac" class="app-logo-img"
+              style="width:20px;height:20px;"><span>Lilac v1.0.0</span></div>
+        </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!--     AI Chat Popup (Voice-First Bottom Sheet)  -->
+      <!-- ============================================ -->
+      <div class="ai-popup-backdrop" id="aiPopupBackdrop"></div>
+      <div class="ai-popup" id="aiPopup">
+        <!-- Animated Gradient Bar -->
+        <div class="ai-popup-glow-bar"></div>
+        <!-- Drag Handle -->
+        <div class="ai-popup-handle"><span></span></div>
+
+        <!-- Premium Header -->
+        <div class="ai-popup-header">
+          <div class="ai-popup-avatar">
+            <img src="lilac-logo.svg?v=3" alt="Lilac" class="ai-popup-logo">
+            <span class="ai-avatar-pulse"></span>
+          </div>
+          <div class="ai-popup-title">
+            <h3>Lilac AI</h3>
+            <span class="ai-popup-status" id="aiStatusText"><i class="fas fa-circle"></i> พร้อมฟังค่ะ</span>
+          </div>
+          <button class="ai-popup-close" id="aiPopupClose" aria-label="ปิด">
+            <i class="fas fa-chevron-down"></i>
+          </button>
+        </div>
+
+        <!-- Suggestion Chips -->
+        <div class="ai-suggestions-bar" id="aiSuggestions">
+          <button class="ai-chip" data-msg="วันนี้มีอะไรบ้าง"><i class="fas fa-calendar-day"></i> สรุปวันนี้</button>
+          <button class="ai-chip" data-msg="เหลือเงินเท่าไหร่"><i class="fas fa-wallet"></i> เช็คงบ</button>
+          <button class="ai-chip" data-msg="เตือนส่งงาน พรุ่งนี้"><i class="fas fa-bell"></i> ตั้งเตือน</button>
+        </div>
+
+        <!-- Chat Messages (scrollable) -->
+        <main class="ai-popup-chat" id="chat-container">
+          <div class="message ai-message">
+            <div class="ai-avatar"><img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img"></div>
+            <div class="message-bubble">
+              <div class="message-content">
+                <p><i class="fas fa-hand-sparkles icon-inline"></i> สวัสดีค่ะ! วันนี้มีอะไรให้ Lilac ช่วยจัดการไหมคะ?
+                </p>
+              </div>
+              <div class="ai-msg-actions">
+                <span class="message-time">09:42</span>
+                <button class="edit-ai-btn" onclick="toggleEditAiMessage(this)"><i class="fas fa-pen"></i>
+                  แก้ไข</button>
+              </div>
+            </div>
+          </div>
+          <div class="message user-message">
+            <div class="message-actions">
+              <button class="edit-msg-btn" title="แก้ไขข้อความ"
+                onclick="editUserMessage(this, 'จ่ายค่าข้าวสารพัดช่างไป 60 บาท')"><i class="fas fa-pen"></i></button>
+              <span class="message-time">09:45</span>
+            </div>
+            <div class="message-bubble">
+              <div class="message-content">
+                <p>จ่ายค่าข้าวสารพัดช่างไป 60 บาท</p>
+              </div>
+            </div>
+          </div>
+          <div class="message ai-message">
+            <div class="ai-avatar"><img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img"></div>
+            <div class="message-bubble">
+              <div class="message-content">
+                <p><i class="fas fa-circle-check icon-inline icon-success"></i> รับทราบค่ะ บันทึกเรียบร้อยแล้ว</p>
+                <div class="action-card finance-action">
+                  <div class="card-icon-wrap finance-icon-wrap"><i class="fas fa-utensils"></i></div>
+                  <div class="card-details">
+                    <h4>บันทึกรายจ่าย</h4>
+                    <p><i class="fas fa-tag"></i> หมวดหมู่: อาหาร</p>
+                  </div>
+                  <div class="card-amount">
+                    <span class="amount-value">-฿60</span>
+                    <span class="amount-label">วันนี้</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ai-msg-actions">
+                <span class="message-time">09:45</span>
+                <button class="edit-ai-btn" onclick="toggleEditAiMessage(this)"><i class="fas fa-pen"></i>
+                  แก้ไข</button>
+              </div>
+            </div>
+          </div>
+        </main>
+
+        <!-- Compact Input Bar (Voice + Text) -->
+        <div class="ai-input-bar">
+          <button class="ai-mic-btn" id="aiVoiceMic" aria-label="กดเพื่อพูด">
+            <i class="fas fa-microphone" id="aiVoiceMicIcon"></i>
+            <div class="mic-pulse-ring"></div>
+          </button>
+          <form id="chatForm" class="ai-input-form">
+            <input type="text" id="userInput" placeholder="พูดหรือพิมพ์เพิ่มงาน, รายจ่าย, หรือตั้งเตือน..."
+              autocomplete="off">
+            <button type="submit" class="ai-send-btn"><i class="fas fa-paper-plane"></i></button>
+          </form>
+        </div>
+        <!-- Listening Overlay (shown when recording) -->
+        <div class="ai-listening-overlay" id="aiListeningOverlay">
+          <div class="ai-voice-ring-wrap" id="aiVoiceWrap">
+            <div class="ai-voice-ring ring-1"></div>
+            <div class="ai-voice-ring ring-2"></div>
+            <div class="ai-voice-ring ring-3"></div>
+            <button class="ai-voice-mic-big" id="aiVoiceStop" aria-label="หยุดฟัง">
+              <i class="fas fa-stop"></i>
+            </button>
+          </div>
+          <p class="ai-voice-hint" id="aiVoiceHint">กำลังฟัง...</p>
+        </div>
+      </div>
+
+
+
+      <!-- Toast Notification -->
+      <div class="toast-notification" id="toastNotif"><i class="fas fa-circle-check"></i><span
+          id="toastText">บันทึกเรียบร้อย!</span></div>
+
+      <!-- ✦ LOW: Offline / Error Banner ✦ -->
+      <div class="error-banner" id="errorBanner">
+        <i class="fas fa-wifi-slash"></i>
+        <span>ไม่มีการเชื่อมต่ออินเทอร์เน็ต — แสดงข้อมูลแบบ offline</span>
+        <button class="error-retry" id="errorRetry"><i class="fas fa-rotate-right"></i></button>
+      </div>
+
+
+
+      <!-- ============================================ -->
+      <!--             เมนูด้านล่าง                      -->
+      <!-- ============================================ -->
+      <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-tab="home">
+          <i class="fas fa-house"></i>
+          <span>หน้าแรก</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="study">
+          <i class="fas fa-graduation-cap"></i>
+          <span>เรียน</span>
+        </a>
+        <div class="nav-fab-wrapper">
+          <div class="voice-button-container" id="voiceContainer">
+            <button class="voice-btn" id="voiceBtn" aria-label="เปิดไมค์สั่งงาน">
+              <i class="fas fa-microphone" id="voiceIcon" aria-hidden="true"></i>
+            </button>
+            <div class="voice-ripple ripple-1"></div>
+            <div class="voice-ripple ripple-2"></div>
+            <div class="voice-ripple ripple-3"></div>
+          </div>
+        </div>
+        <a href="#" class="nav-item" data-tab="finance">
+          <i class="fas fa-wallet"></i>
+          <span>เงิน</span>
+        </a>
+        <a href="#" class="nav-item" data-tab="lifestyle">
+          <i class="fas fa-heart"></i>
+          <span>ไลฟ์สไตล์</span>
+        </a>
+      </nav>
+
+      <!-- ============================================ -->
+      <!--           Contextual Setup Modals           -->
+      <!-- ============================================ -->
+
+      <!-- 1. Home Setup Modal (Education Info) -->
+      <div class="contextual-modal-overlay" id="homeSetupModal">
+        <div class="contextual-modal">
+          <div class="modal-close-btn" data-close="homeSetupModal"><i class="fas fa-times"></i></div>
+          <div class="step-icon"><i class="fas fa-university"></i></div>
+          <h3>ข้อมูลการศึกษา</h3>
+          <p class="modal-subtitle">ให้ Lilac รู้จักคุณมากขึ้น เพื่อการช่วยเหลือที่ตรงจุด</p>
+          <div class="input-group">
+            <label>มหาวิทยาลัย / โรงเรียน</label>
+            <input type="text" placeholder="เช่น จุฬาลงกรณ์มหาวิทยาลัย" class="setup-input">
+          </div>
+          <div class="input-group">
+            <label>คณะ / สาขา</label>
+            <input type="text" placeholder="เช่น วิศวกรรมศาสตร์ คอมพิวเตอร์" class="setup-input">
+          </div>
+          <div class="input-group">
+            <label>ชั้นปี</label>
+            <select class="setup-select">
+              <option value="">เลือกชั้นปี</option>
+              <option value="1">ปี 1</option>
+              <option value="2">ปี 2</option>
+              <option value="3">ปี 3</option>
+              <option value="4">ปี 4</option>
+              <option value="other">อื่นๆ</option>
+            </select>
+          </div>
+          <button class="primary-btn mt-15 save-setup-btn" data-modal="homeSetupModal">บันทึกข้อมูล</button>
+        </div>
+      </div>
+
+      <!-- 2. Study Setup Modal (Schedule & Style) -->
+      <div class="contextual-modal-overlay" id="studySetupModal">
+        <div class="contextual-modal">
+          <div class="modal-close-btn" data-close="studySetupModal"><i class="fas fa-times"></i></div>
+          <div class="step-icon"><i class="fas fa-calendar-alt"></i></div>
+          <h3>สไตล์การเรียนและตาราง</h3>
+          <p class="modal-subtitle">อัปโหลดตารางเรียนให้ Lilac ช่วยเตือน</p>
+          <div class="upload-schedule-box">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>อัปโหลดรูปตารางเรียน หรือ Calendar</span>
+            <button class="secondary-btn small-btn">อัปโหลดตอนนี้</button>
+          </div>
+          <div class="input-group mt-15">
+            <label>ช่วงเวลาที่อ่านหนังสือได้ดีที่สุด?</label>
+            <div class="style-cards">
+              <div class="style-card selected">
+                <i class="fas fa-sun"></i>
+                <span>นกตื่นเช้า</span>
+              </div>
+              <div class="style-card">
+                <i class="fas fa-moon"></i>
+                <span>นกฮูกกลางคืน</span>
+              </div>
+            </div>
+          </div>
+          <button class="primary-btn mt-15 save-setup-btn" data-modal="studySetupModal">บันทึกตารางเรียน</button>
+        </div>
+      </div>
+
+      <!-- 3. Tone Setup Modal (Notification Tone) -->
+      <div class="contextual-modal-overlay" id="toneSetupModal">
+        <div class="contextual-modal">
+          <div class="modal-close-btn" data-close="toneSetupModal"><i class="fas fa-times"></i></div>
+          <div class="step-icon"><i class="fas fa-bell"></i></div>
+          <h3>การแจ้งเตือนและการเตือนความจำ</h3>
+          <p class="modal-subtitle">ตั้งค่าให้ Lilac เตือนในสไตล์ที่คุณชอบ</p>
+          <div class="input-group">
+            <label>ให้เตือนงานล่วงหน้านานแค่ไหน?</label>
+            <select class="setup-select">
+              <option value="1d">1 วันก่อนกำหนด</option>
+              <option value="3d">3 วันก่อนกำหนด</option>
+              <option value="1w">1 สัปดาห์ก่อน</option>
+            </select>
+          </div>
+          <div class="input-group mt-15">
+            <label>สไตล์การเตือน (Tone of Voice)</label>
+            <div class="tone-cards">
+              <div class="tone-card selected">
+                <span>😊 นุ่มนวลให้กำลังใจ</span>
+              </div>
+              <div class="tone-card">
+                <span>🔥 ดุดัน ดันทุรัง</span>
+              </div>
+            </div>
+          </div>
+          <button class="primary-btn mt-15 save-setup-btn" data-modal="toneSetupModal">บันทึกสไตล์</button>
+        </div>
+      </div>
+
+    </div><!-- /app-main -->
+
+  </div><!-- /mobile-frame -->
+
+  <script src="script.js"></script>
+</body>
+
+</html>

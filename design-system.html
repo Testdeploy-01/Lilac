@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lilac — Color Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      /* ── Primary (Lilac Purple) ── */
+      --primary: #B098EA;
+      --primary-light: #EDE5FA;
+      --primary-ultra-light: #F8F5FF;
+      --primary-dark: #7B61C4;
+      --primary-darker: #4A3B8C;
+      --primary-gradient: linear-gradient(135deg, #B098EA 0%, #8B6FD8 100%);
+      --primary-gradient-deep: linear-gradient(135deg, #7B61C4 0%, #4A3B8C 100%);
+
+      /* ── Category / Semantic ── */
+      --cat-study: #6C5CE7;
+      --cat-study-bg: #EDEAFF;
+      --cat-finance: #E17055;
+      --cat-finance-bg: #FFEAE5;
+      --cat-general: #00B894;
+      --cat-general-bg: #E0FBF3;
+      --accent-gold: #F5A623;
+      --accent-gold-bg: #FFF3E0;
+
+      /* ── Text Scale ── */
+      --text-main: #2D2B3A;
+      --text-secondary: #7A7892;
+      --text-muted: #A9A6BE;
+
+      /* ── Surface & Background ── */
+      --bg-main: #F6F4FB;
+      --bg-card: rgba(255, 255, 255, 0.85);
+      --white: #FFFFFF;
+
+      /* ── Status ── */
+      --error: #E53935;
+      --error-bg: #FFEAEA;
+
+      /* ── Shadows ── */
+      --shadow-sm: 0 2px 8px rgba(123, 97, 196, 0.08);
+      --shadow-md: 0 8px 24px rgba(123, 97, 196, 0.12);
+      --shadow-lg: 0 16px 40px rgba(123, 97, 196, 0.18);
+
+      /* ── Radius ── */
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+    }
+
+    body.dark-theme {
+      /* ── Primary (Lilac Purple) Dark Theme ── */
+      --primary: #B39DDB;
+      --primary-light: #2A2142;
+      --primary-ultra-light: #1A1528;
+      --primary-dark: #D1C4E9;
+      --primary-darker: #EDE7F6;
+      --primary-gradient: linear-gradient(135deg, #9575CD 0%, #5E35B1 100%);
+      --primary-gradient-deep: linear-gradient(135deg, #5E35B1 0%, #311B92 100%);
+
+      /* ── Category / Semantic Dark Theme ── */
+      --cat-study: #9575CD;
+      --cat-study-bg: rgba(149, 117, 205, 0.12);
+      --cat-finance: #FF8A65;
+      --cat-finance-bg: rgba(255, 138, 101, 0.1);
+      --cat-general: #4DD0E1;
+      --cat-general-bg: rgba(77, 208, 225, 0.1);
+      --accent-gold: #FFB74D;
+      --accent-gold-bg: rgba(255, 183, 77, 0.15);
+
+      /* ── Text Scale Dark Theme ── */
+      --text-main: #ECEAF4;
+      --text-secondary: #B0AECA;
+      --text-muted: #6E6B86;
+
+      /* ── Surface & Background Dark Theme ── */
+      --bg-main: #0D0B14;
+      --bg-card: rgba(22, 18, 35, 0.92);
+      --white: #161224;
+
+      /* ── Status Dark Theme ── */
+      --error: #EF5350;
+      --error-bg: rgba(239, 83, 80, 0.1);
+
+      --border-subtle: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* ── Hero Header ── */
+    .ds-hero {
+      background: var(--primary-gradient-deep);
+      padding: 56px 60px 40px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .ds-hero::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      top: -100px;
+      right: -80px;
+    }
+
+    .ds-hero::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+      bottom: -60px;
+      left: 40%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .ds-hero h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .ds-hero h1 span {
+      background: linear-gradient(90deg, #EDE5FA, #B098EA);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .ds-hero p {
+      margin-top: 12px;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 15px;
+      font-weight: 300;
+      max-width: 480px;
+    }
+
+    .hero-meta {
+      margin-top: 28px;
+      display: flex;
+      gap: 28px;
+    }
+
+    .hero-meta-item {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+    }
+
+    .hero-meta-item strong {
+      display: block;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* ── Sidebar Nav ── */
+    .ds-layout {
+      display: flex;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 60px;
+      gap: 48px;
+    }
+
+    .ds-nav {
+      width: 220px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 32px;
+      height: fit-content;
+    }
+
+    .ds-nav-section {
+      margin-bottom: 8px;
+    }
+
+    .ds-nav-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 12px 8px;
+    }
+
+    .ds-nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .ds-nav a:hover,
+    .ds-nav a.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .ds-nav a i {
+      width: 16px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* ── Main Content ── */
+    .ds-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Section headers */
+    .ds-section {
+      margin-bottom: 56px;
+      scroll-margin-top: 32px;
+    }
+
+    .ds-section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle, rgba(176, 152, 234, 0.15));
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .ds-section-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .ds-section-header p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ── Color Palette Grid ── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .palette-grid.wide {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .color-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      background: var(--white);
+    }
+
+    .color-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .color-swatch {
+      height: 88px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px 12px;
+    }
+
+    .copy-badge {
+      opacity: 0;
+      font-size: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(0, 0, 0, 0.25);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: opacity 0.2s;
+    }
+
+    .color-card:hover .copy-badge {
+      opacity: 1;
+    }
+
+    .color-info {
+      padding: 10px 12px;
+    }
+
+    .color-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .color-token {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .color-hex {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .color-use {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Gradient card — full width */
+    .gradient-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      background: var(--white);
+    }
+
+    .gradient-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .gradient-swatch {
+      width: 140px;
+      flex-shrink: 0;
+    }
+
+    .gradient-info {
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .gradient-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .gradient-token {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--primary-dark);
+    }
+
+    .gradient-value {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+    }
+
+    .gradient-use {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Category color row */
+    .cat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .cat-card {
+      border-radius: 16px;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .cat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .cat-swatch-row {
+      display: flex;
+      height: 72px;
+    }
+
+    .cat-swatch-main {
+      flex: 1;
+    }
+
+    .cat-swatch-bg {
+      width: 60px;
+    }
+
+    .cat-body {
+      padding: 12px 14px;
+    }
+
+    .cat-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cat-token-pair {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .token-chip {
+      font-size: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .cat-hex-pair {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .hex-item {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+    }
+
+    /* Text + Surface Section */
+    .text-surface-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .group-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .group-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .token-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .token-row:last-child {
+      border-bottom: none;
+    }
+
+    .token-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .token-detail {
+      flex: 1;
+    }
+
+    .token-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .token-var {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--primary-dark);
+    }
+
+    .token-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .token-hex-badge {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Live Preview */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .preview-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preview-card-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Button previews */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-demo {
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-demo:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+      color: var(--accent-gold);
+    }
+
+    /* Badge previews */
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge-demo {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Message preview */
+    .msg-preview {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-ai {
+      display: flex;
+      gap: 8px;
+    }
+
+    .msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .msg-bubble-ai {
+      background: var(--white);
+      border: 1px solid rgba(176, 152, 234, 0.15);
+      border-radius: 0 14px 14px 14px;
+      font-size: 12px;
+      padding: 8px 12px;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+      max-width: 180px;
+    }
+
+    .msg-user {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .msg-bubble-user {
+      background: var(--primary-gradient);
+      border-radius: 14px 14px 0 14px;
+      font-size: 12px;
+      padding: 8px 12px;
+      color: #fff;
+      max-width: 160px;
+    }
+
+    /* Status/Error preview */
+    .status-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+    }
+
+    .status-item i {
+      font-size: 14px;
+    }
+
+    /* Copied toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text-main);
+      color: #fff;
+      font-size: 13px;
+      padding: 10px 20px;
+      border-radius: 40px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+      z-index: 9999;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Section subsection label */
+    .subsection-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      margin-top: 28px;
+    }
+
+    .subsection-label:first-child {
+      margin-top: 0;
+    }
+
+    .gradient-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    hr.ds-divider {
+      border: none;
+      border-top: 1px solid var(--border-subtle, rgba(176, 152, 234, 0.15));
+      margin: 28px 0;
+    }
+
+    /* Theme Toggle */
+    .theme-toggle {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(8px);
+      border: none;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Update CSS variables inside style elements directly for color cards etc */
+    .color-swatch[style*="#F8F5FF"] {
+      background: var(--primary-ultra-light) !important;
+    }
+
+    .color-swatch[style*="#EDE5FA"] {
+      background: var(--primary-light) !important;
+    }
+
+    .color-swatch[style*="#B098EA"] {
+      background: var(--primary) !important;
+    }
+
+    .color-swatch[style*="#7B61C4"] {
+      background: var(--primary-dark) !important;
+    }
+
+    .color-swatch[style*="#4A3B8C"] {
+      background: var(--primary-darker) !important;
+    }
+
+    .color-swatch[style*="#E53935"] {
+      background: var(--error) !important;
+    }
+
+    .color-swatch[style*="#FFEAEA"] {
+      background: var(--error-bg) !important;
+    }
+
+    .color-swatch[style*="#00B894"] {
+      background: var(--cat-general) !important;
+    }
+
+    .color-swatch[style*="#F5A623"] {
+      background: var(--accent-gold) !important;
+    }
+
+    .color-swatch[style*="#FFF3E0"] {
+      background: var(--accent-gold-bg) !important;
+    }
+
+    .gradient-swatch[style*="linear-gradient(135deg,#B098EA,#8B6FD8)"] {
+      background: var(--primary-gradient) !important;
+    }
+
+    .gradient-swatch[style*="linear-gradient(135deg,#7B61C4,#4A3B8C)"] {
+      background: var(--primary-gradient-deep) !important;
+    }
+
+    .cat-swatch-main[style*="#6C5CE7"] {
+      background: var(--cat-study) !important;
+    }
+
+    .cat-swatch-bg[style*="#EDEAFF"] {
+      background: var(--cat-study-bg) !important;
+    }
+
+    .token-chip[style*="background:#EDEAFF;color:#6C5CE7;"] {
+      background: var(--cat-study-bg) !important;
+      color: var(--cat-study) !important;
+    }
+
+    .cat-swatch-main[style*="#E17055"] {
+      background: var(--cat-finance) !important;
+    }
+
+    .cat-swatch-bg[style*="#FFEAE5"] {
+      background: var(--cat-finance-bg) !important;
+    }
+
+    .token-chip[style*="background:#FFEAE5;color:#E17055;"] {
+      background: var(--cat-finance-bg) !important;
+      color: var(--cat-finance) !important;
+    }
+
+    .cat-swatch-main[style*="#00B894"] {
+      background: var(--cat-general) !important;
+    }
+
+    .cat-swatch-bg[style*="#E0FBF3"] {
+      background: var(--cat-general-bg) !important;
+    }
+
+    .token-chip[style*="background:#E0FBF3;color:#00B894;"] {
+      background: var(--cat-general-bg) !important;
+      color: var(--cat-general) !important;
+    }
+
+    .token-dot[style*="background:#2D2B3A;"] {
+      background: var(--text-main) !important;
+    }
+
+    .token-name[style*="color:#2D2B3A;"] {
+      color: var(--text-main) !important;
+    }
+
+    .token-dot[style*="background:#7A7892;"] {
+      background: var(--text-secondary) !important;
+    }
+
+    .token-name[style*="color:#7A7892;"] {
+      color: var(--text-secondary) !important;
+    }
+
+    .token-dot[style*="background:#A9A6BE;"] {
+      background: var(--text-muted) !important;
+    }
+
+    .token-name[style*="color:#A9A6BE;"] {
+      color: var(--text-muted) !important;
+    }
+
+    .token-dot[style*="background:#F6F4FB; border:1px solid rgba(0,0,0,0.06);"] {
+      background: var(--bg-main) !important;
+      border-color: var(--border-subtle, rgba(0, 0, 0, 0.06)) !important;
+    }
+
+    .token-dot[style*="background:rgba(255,255,255,0.85); border:1px solid rgba(0,0,0,0.06);backdrop-filter:blur(8px);"] {
+      background: var(--bg-card) !important;
+      border-color: var(--border-subtle, rgba(0, 0, 0, 0.06)) !important;
+    }
+
+    .token-dot[style*="background:#FFFFFF; border:1px solid rgba(0,0,0,0.06);"] {
+      background: var(--white) !important;
+      border-color: var(--border-subtle, rgba(0, 0, 0, 0.06)) !important;
+    }
+
+    .color-swatch[style*="border-bottom:1px solid rgba(0,0,0,0.06);"] {
+      border-color: var(--border-subtle, rgba(0, 0, 0, 0.06)) !important;
+    }
+
+    body.dark-theme .token-hex-badge,
+    body.dark-theme .hex-item,
+    body.dark-theme .copy-badge {
+      color: #D1C4E9;
+    }
+
+    body.dark-theme .msg-bubble-ai {
+      border-color: var(--border-subtle);
+    }
+
+    body.dark-theme .msg-bubble-user {
+      box-shadow: 0 4px 16px rgba(124, 77, 255, 0.25);
+      border: 1px solid var(--border-subtle);
+      background: linear-gradient(135deg, #7C4DFF 0%, #651FFF 100%);
+    }
+
+
+    @media (max-width: 900px) {
+      .ds-layout {
+        flex-direction: column;
+        padding: 24px;
+      }
+
+      .ds-nav {
+        width: 100%;
+        position: relative;
+        top: 0;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .cat-row {
+        grid-template-columns: 1fr;
+      }
+
+      .text-surface-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Hero -->
+  <header class="ds-hero">
+    <button class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">
+      <i class="fa-solid fa-moon"></i> Dark Mode
+    </button>
+    <div class="hero-badge"><i class="fa-solid fa-palette"></i> Design System — v1.0</div>
+    <h1>Lilac <span>Colors</span></h1>
+    <p>ระบบสีอ้างอิงสำหรับโปรเจกต์ Lilac — AI Second Brain<br>คลิกที่ Swatch เพื่อ Copy ค่าสี</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>14</strong> Color Tokens</div>
+      <div class="hero-meta-item"><strong>4</strong> Groups</div>
+      <div class="hero-meta-item"><strong>Kanit</strong> Typeface</div>
+    </div>
+  </header>
+
+  <!-- Layout -->
+  <div class="ds-layout">
+
+    <!-- Sidebar Nav -->
+    <nav class="ds-nav">
+      <div class="ds-nav-section">
+        <div class="ds-nav-label">สีหลัก</div>
+        <a href="#primary" class="active"><i class="fa-solid fa-circle"></i> Primary</a>
+        <a href="#gradients"><i class="fa-solid fa-swatchbook"></i> Gradients</a>
+      </div>
+      <div class="ds-nav-section" style="margin-top:8px">
+        <div class="ds-nav-label">Semantic</div>
+        <a href="#categories"><i class="fa-solid fa-tags"></i> Categories</a>
+        <a href="#accent"><i class="fa-solid fa-star"></i> Accent</a>
+      </div>
+      <div class="ds-nav-section" style="margin-top:8px">
+        <div class="ds-nav-label">Foundation</div>
+        <a href="#text"><i class="fa-solid fa-font"></i> Text Scale</a>
+        <a href="#surface"><i class="fa-solid fa-layer-group"></i> Surface</a>
+        <a href="#status"><i class="fa-solid fa-circle-exclamation"></i> Status</a>
+      </div>
+      <div class="ds-nav-section" style="margin-top:8px">
+        <div class="ds-nav-label">Preview</div>
+        <a href="#preview"><i class="fa-solid fa-eye"></i> Live Preview</a>
+      </div>
+    </nav>
+
+    <!-- Main -->
+    <main class="ds-content">
+
+      <!-- 1. Primary Section -->
+      <section class="ds-section" id="primary">
+        <div class="ds-section-header">
+          <div class="section-icon" style="background:var(--primary-light);color:var(--primary-dark);">
+            <i class="fa-solid fa-circle"></i>
+          </div>
+          <div>
+            <h2>Primary — Lilac Purple</h2>
+            <p>สีหลักของแบรนด์ Lilac ใช้สื่อถึงความสงบ สร้างสรรค์ และความเป็น AI</p>
+          </div>
+        </div>
+
+        <div class="palette-grid">
+          <!-- ultra light -->
+          <div class="color-card" onclick="copyColor('#F8F5FF','--primary-ultra-light',this)">
+            <div class="color-swatch" style="background:#F8F5FF; border-bottom:1px solid rgba(0,0,0,0.06);">
+              <span class="copy-badge">#F8F5FF</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Ultra Light</div>
+              <div class="color-token">--primary-ultra-light</div>
+              <div class="color-hex">#F8F5FF</div>
+              <div class="color-use">Hover state, Input bg</div>
+            </div>
+          </div>
+          <!-- light -->
+          <div class="color-card" onclick="copyColor('#EDE5FA','--primary-light',this)">
+            <div class="color-swatch" style="background:#EDE5FA;">
+              <span class="copy-badge">#EDE5FA</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Light</div>
+              <div class="color-token">--primary-light</div>
+              <div class="color-hex">#EDE5FA</div>
+              <div class="color-use">Badge, Chip bg</div>
+            </div>
+          </div>
+          <!-- primary -->
+          <div class="color-card" onclick="copyColor('#B098EA','--primary',this)">
+            <div class="color-swatch" style="background:#B098EA;">
+              <span class="copy-badge" style="background:rgba(0,0,0,0.3);">#B098EA</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Primary</div>
+              <div class="color-token">--primary</div>
+              <div class="color-hex">#B098EA</div>
+              <div class="color-use">Accent หลัก, Icon active</div>
+            </div>
+          </div>
+          <!-- dark -->
+          <div class="color-card" onclick="copyColor('#7B61C4','--primary-dark',this)">
+            <div class="color-swatch" style="background:#7B61C4;">
+              <span class="copy-badge">#7B61C4</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Dark</div>
+              <div class="color-token">--primary-dark</div>
+              <div class="color-hex">#7B61C4</div>
+              <div class="color-use">Text สำคัญ, ปุ่ม active</div>
+            </div>
+          </div>
+          <!-- darker -->
+          <div class="color-card" onclick="copyColor('#4A3B8C','--primary-darker',this)">
+            <div class="color-swatch" style="background:#4A3B8C;">
+              <span class="copy-badge">#4A3B8C</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Darker</div>
+              <div class="color-token">--primary-darker</div>
+              <div class="color-hex">#4A3B8C</div>
+              <div class="color-use">Deep accent, Auth banner</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Gradients -->
+      <section class="ds-section" id="gradients">
+        <div class="ds-section-header">
+          <div class="section-icon" style="background:var(--primary-gradient);color:#fff;">
+            <i class="fa-solid fa-swatchbook"></i>
+          </div>
+          <div>
+            <h2>Gradients</h2>
+            <p>Gradient สองแบบสำหรับปุ่มหลัก, avatar AI, logo และ banner</p>
+          </div>
+        </div>
+        <div class="gradient-row">
+          <div class="gradient-card"
+            onclick="copyColor('linear-gradient(135deg, #B098EA 0%, #8B6FD8 100%)','--primary-gradient',this)">
+            <div class="gradient-swatch" style="background:linear-gradient(135deg,#B098EA,#8B6FD8);"></div>
+            <div class="gradient-info">
+              <div class="gradient-name">Primary Gradient</div>
+              <div class="gradient-token">--primary-gradient</div>
+              <div class="gradient-value">135deg · #B098EA → #8B6FD8</div>
+              <div class="gradient-use">ปุ่มหลัก, Avatar AI, โลโก้, User chat bubble</div>
+            </div>
+          </div>
+          <div class="gradient-card"
+            onclick="copyColor('linear-gradient(135deg, #7B61C4 0%, #4A3B8C 100%)','--primary-gradient-deep',this)">
+            <div class="gradient-swatch" style="background:linear-gradient(135deg,#7B61C4,#4A3B8C);"></div>
+            <div class="gradient-info">
+              <div class="gradient-name">Deep Gradient</div>
+              <div class="gradient-token">--primary-gradient-deep</div>
+              <div class="gradient-value">135deg · #7B61C4 → #4A3B8C</div>
+              <div class="gradient-use">Hero banner, Auth background, Prominent sections</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Categories -->
+      <section class="ds-section" id="categories">
+        <div class="ds-section-header">
+          <div class="section-icon" style="background:#EDEAFF;color:#6C5CE7;">
+            <i class="fa-solid fa-tags"></i>
+          </div>
+          <div>
+            <h2>Category Colors</h2>
+            <p>Semantic color สำหรับแต่ละ module — Study, Finance, General/Lifestyle</p>
+          </div>
+        </div>
+        <div class="cat-row">
+          <!-- Study -->
+          <div class="cat-card" onclick="copyColor('#6C5CE7','--cat-study',this)">
+            <div class="cat-swatch-row">
+              <div class="cat-swatch-main" style="background:#6C5CE7;"></div>
+              <div class="cat-swatch-bg" style="background:#EDEAFF;"></div>
+            </div>
+            <div class="cat-body">
+              <div class="cat-name">📚 Study</div>
+              <div class="cat-token-pair">
+                <span class="token-chip" style="background:#EDEAFF;color:#6C5CE7;">--cat-study</span>
+                <span class="token-chip" style="background:#EDEAFF;color:#6C5CE7;">--cat-study-bg</span>
+              </div>
+              <div class="cat-hex-pair">
+                <span class="hex-item">#6C5CE7</span>
+                <span class="hex-item">#EDEAFF</span>
+              </div>
+            </div>
+          </div>
+          <!-- Finance -->
+          <div class="cat-card" onclick="copyColor('#E17055','--cat-finance',this)">
+            <div class="cat-swatch-row">
+              <div class="cat-swatch-main" style="background:#E17055;"></div>
+              <div class="cat-swatch-bg" style="background:#FFEAE5;"></div>
+            </div>
+            <div class="cat-body">
+              <div class="cat-name">💰 Finance</div>
+              <div class="cat-token-pair">
+                <span class="token-chip" style="background:#FFEAE5;color:#E17055;">--cat-finance</span>
+                <span class="token-chip" style="background:#FFEAE5;color:#E17055;">--cat-finance-bg</span>
+              </div>
+              <div class="cat-hex-pair">
+                <span class="hex-item">#E17055</span>
+                <span class="hex-item">#FFEAE5</span>
+              </div>
+            </div>
+          </div>
+          <!-- General -->
+          <div class="cat-card" onclick="copyColor('#00B894','--cat-general',this)">
+            <div class="cat-swatch-row">
+              <div class="cat-swatch-main" style="background:#00B894;"></div>
+              <div class="cat-swatch-bg" style="background:#E0FBF3;"></div>
+            </div>
+            <div class="cat-body">
+              <div class="cat-name">🌿 General / Lifestyle</div>
+              <div class="cat-token-pair">
+                <span class="token-chip" style="background:#E0FBF3;color:#00B894;">--cat-general</span>
+                <span class="token-chip" style="background:#E0FBF3;color:#00B894;">--cat-general-bg</span>
+              </div>
+              <div class="cat-hex-pair">
+                <span class="hex-item">#00B894</span>
+                <span class="hex-item">#E0FBF3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Accent Gold -->
+      <section class="ds-section" id="accent">
+        <div class="ds-section-header">
+          <div class="section-icon" style="background:#FFF3E0;color:#F5A623;">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <div>
+            <h2>Accent Gold</h2>
+            <p>ใช้เฉพาะ PRO badge, ดาวเด่น, premium element</p>
+          </div>
+        </div>
+        <div class="palette-grid" style="grid-template-columns: repeat(2,1fr); max-width:400px;">
+          <div class="color-card" onclick="copyColor('#F5A623','--accent-gold',this)">
+            <div class="color-swatch" style="background:#F5A623;">
+              <span class="copy-badge">#F5A623</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Gold</div>
+              <div class="color-token">--accent-gold</div>
+              <div class="color-hex">#F5A623</div>
+              <div class="color-use">PRO badge, ไอคอนดาว</div>
+            </div>
+          </div>
+          <div class="color-card" onclick="copyColor('#FFF3E0','--accent-gold-bg',this)">
+            <div class="color-swatch" style="background:#FFF3E0; border-bottom:1px solid rgba(0,0,0,0.06);">
+              <span class="copy-badge">#FFF3E0</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Gold Light</div>
+              <div class="color-token">--accent-gold-bg</div>
+              <div class="color-hex">#FFF3E0</div>
+              <div class="color-use">PRO badge background</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Text Scale -->
+      <section class="ds-section" id="text">
+        <div class="ds-section-header">
+          <div class="section-icon" style="background:var(--bg-main);color:var(--text-secondary);">
+            <i class="fa-solid fa-font"></i>
+          </div>
+          <div>
+            <h2>Text Scale</h2>
+            <p>ลำดับสีข้อความ 3 ระดับ — Main, Secondary, Muted</p>
+          </div>
+        </div>
+        <div class="text-surface-grid">
+          <div class="group-card">
+            <div class="group-title">Text Colors</div>
+            <div class="token-row">
+              <div class="token-dot" style="background:#2D2B3A;"></div>
+              <div class="token-detail">
+                <div class="token-name" style="color:#2D2B3A;">Main Text</div>
+                <div class="token-var">--text-main</div>
+                <div class="token-desc">หัวข้อ, ข้อความหลัก</div>
+              </div>
+              <span class="token-hex-badge" onclick="copyColor('#2D2B3A','--text-main',this)"
+                style="cursor:pointer;">#2D2B3A</span>
+            </div>
+            <div class="token-row">
+              <div class="token-dot" style="background:#7A7892;"></div>
+              <div class="token-detail">
+                <div class="token-name" style="color:#7A7892;">Secondary</div>
+                <div class="token-var">--text-secondary</div>
+                <div class="token-desc">คำอธิบาย, metadata</div>
+              </div>
+              <span class="token-hex-badge" onclick="copyColor('#7A7892','--text-secondary',this)"
+                style="cursor:pointer;">#7A7892</span>
+            </div>
+            <div class="token-row">
+              <div class="token-dot" style="background:#A9A6BE;"></div>
+              <div class="token-detail">
+                <div class="token-name" style="color:#A9A6BE;">Muted</div>
+                <div class="token-var">--text-muted</div>
+                <div class="token-desc">Placeholder, timestamp</div>
+              </div>
+              <span class="token-hex-badge" onclick="copyColor('#A9A6BE','--text-muted',this)"
+                style="cursor:pointer;">#A9A6BE</span>
+            </div>
+          </div>
+
+          <!-- Surface -->
+          <div class="group-card" id="surface">
+            <div class="group-title">Surface & Background</div>
+            <div class="token-row">
+              <div class="token-dot" style="background:#F6F4FB; border:1px solid rgba(0,0,0,0.06);"></div>
+              <div class="token-detail">
+                <div class="token-name">BG Main</div>
+                <div class="token-var">--bg-main</div>
+                <div class="token-desc">พื้นหลังแอป (Lavender tint)</div>
+              </div>
+              <span class="token-hex-badge" onclick="copyColor('#F6F4FB','--bg-main',this)"
+                style="cursor:pointer;">#F6F4FB</span>
+            </div>
+            <div class="token-row">
+              <div class="token-dot"
+                style="background:rgba(255,255,255,0.85); border:1px solid rgba(0,0,0,0.06);backdrop-filter:blur(8px);">
+              </div>
+              <div class="token-detail">
+                <div class="token-name">BG Card</div>
+                <div class="token-var">--bg-card</div>
+                <div class="token-desc">Glassmorphism card</div>
+              </div>
+              <span class="token-hex-badge" onclick="copyColor('rgba(255,255,255,0.85)','--bg-card',this)"
+                style="cursor:pointer;">rgba …0.85</span>
+            </div>
+            <div class="token-row">
+              <div class="token-dot" style="background:#FFFFFF; border:1px solid rgba(0,0,0,0.06);"></div>
+              <div class="token-detail">
+                <div class="token-name">White</div>
+                <div class="token-var">--white</div>
+                <div class="token-desc">AI bubble, Content card</div>
+              </div>
+              <span class="token-hex-badge" onclick="copyColor('#FFFFFF','--white',this)"
+                style="cursor:pointer;">#FFFFFF</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Status -->
+      <section class="ds-section" id="status">
+        <div class="ds-section-header">
+          <div class="section-icon" style="background:#FFEAEA;color:#E53935;">
+            <i class="fa-solid fa-circle-exclamation"></i>
+          </div>
+          <div>
+            <h2>Status Colors</h2>
+            <p>สีสำหรับ Error, Warning, Success states</p>
+          </div>
+        </div>
+        <div class="palette-grid" style="grid-template-columns: repeat(3,1fr); max-width:560px;">
+          <div class="color-card" onclick="copyColor('#E53935','--error',this)">
+            <div class="color-swatch" style="background:#E53935;">
+              <span class="copy-badge">#E53935</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Error</div>
+              <div class="color-token">--error</div>
+              <div class="color-hex">#E53935</div>
+              <div class="color-use">OTP ผิด, Input invalid</div>
+            </div>
+          </div>
+          <div class="color-card" onclick="copyColor('#FFEAEA','--error-bg',this)">
+            <div class="color-swatch" style="background:#FFEAEA; border-bottom:1px solid rgba(0,0,0,0.06);">
+              <span class="copy-badge">#FFEAEA</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Error BG</div>
+              <div class="color-token">--error-bg</div>
+              <div class="color-hex">#FFEAEA</div>
+              <div class="color-use">Error card background</div>
+            </div>
+          </div>
+          <div class="color-card" onclick="copyColor('#00B894','cat-general (success)',this)">
+            <div class="color-swatch" style="background:#00B894;">
+              <span class="copy-badge">#00B894</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Success</div>
+              <div class="color-token">--cat-general</div>
+              <div class="color-hex">#00B894</div>
+              <div class="color-use">Check mark, Login success</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Live Preview -->
+      <section class="ds-section" id="preview">
+        <div class="ds-section-header">
+          <div class="section-icon" style="background:var(--primary-light);color:var(--primary-dark);">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <div>
+            <h2>Live Preview</h2>
+            <p>ดูสีในบริบทจริงของ UI elements ต่าง ๆ</p>
+          </div>
+        </div>
+        <div class="preview-grid">
+
+          <!-- Buttons -->
+          <div class="preview-card">
+            <div class="preview-card-title">Buttons</div>
+            <div class="btn-row">
+              <button class="btn-demo btn-primary">บันทึก</button>
+              <button class="btn-demo btn-secondary">ยกเลิก</button>
+              <button class="btn-demo btn-outline">ดูเพิ่ม</button>
+              <button class="btn-demo btn-gold"><i class="fa-solid fa-star"></i> PRO</button>
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="preview-card">
+            <div class="preview-card-title">Badges</div>
+            <div class="badge-row">
+              <span class="badge-demo" style="background:var(--cat-study-bg);color:var(--cat-study);">
+                <i class="fa-solid fa-book"></i> Study
+              </span>
+              <span class="badge-demo" style="background:var(--cat-finance-bg);color:var(--cat-finance);">
+                <i class="fa-solid fa-wallet"></i> Finance
+              </span>
+              <span class="badge-demo" style="background:var(--cat-general-bg);color:var(--cat-general);">
+                <i class="fa-solid fa-leaf"></i> Lifestyle
+              </span>
+              <span class="badge-demo" style="background:var(--primary-light);color:var(--primary-dark);">
+                <i class="fa-solid fa-clock"></i> เร็ว ๆ นี้
+              </span>
+              <span class="badge-demo" style="background:var(--error-bg);color:var(--error);">
+                <i class="fa-solid fa-fire"></i> ด่วน
+              </span>
+            </div>
+          </div>
+
+          <!-- Chat Bubbles -->
+          <div class="preview-card">
+            <div class="preview-card-title">Chat Bubbles</div>
+            <div class="msg-preview">
+              <div class="msg-ai">
+                <div class="msg-avatar"><i class="fa-solid fa-brain"></i></div>
+                <div class="msg-bubble-ai">สวัสดีค่ะ! มีอะไรให้ช่วยไหมคะ?</div>
+              </div>
+              <div class="msg-user">
+                <div class="msg-bubble-user">บันทึกงานส่งพรุ่งนี้ด้วยนะ</div>
+              </div>
+              <div class="msg-ai">
+                <div class="msg-avatar"><i class="fa-solid fa-brain"></i></div>
+                <div class="msg-bubble-ai">รับทราบค่ะ บันทึกเรียบร้อยแล้ว ✓</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status States -->
+          <div class="preview-card">
+            <div class="preview-card-title">Status States</div>
+            <div class="status-row">
+              <div class="status-item" style="background:var(--error-bg);color:var(--error);">
+                <i class="fa-solid fa-xmark-circle"></i>
+                <span>รหัส OTP ไม่ถูกต้อง</span>
+              </div>
+              <div class="status-item" style="background:#FFF3E0;color:#E17055;">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>ออฟไลน์ — ข้อมูลอาจไม่เป็นปัจจุบัน</span>
+              </div>
+              <div class="status-item" style="background:var(--cat-general-bg);color:var(--cat-general);">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>เข้าสู่ระบบสำเร็จ!</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /layout -->
+
+  <!-- Toast -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-check"></i>
+    <span id="toast-text">Copied!</span>
+  </div>
+
+  <script>
+    function updateColorLabels() {
+      // 1. Standard color cards
+      document.querySelectorAll('.color-card').forEach(card => {
+        const tokenEl = card.querySelector('.color-token');
+        if (tokenEl) {
+          const token = tokenEl.textContent.trim();
+          const val = getComputedStyle(document.body).getPropertyValue(token).trim();
+          if (val) {
+            const hexEl = card.querySelector('.color-hex');
+            const badgeEl = card.querySelector('.copy-badge');
+            if (hexEl) hexEl.textContent = val;
+            if (badgeEl) badgeEl.textContent = val;
+          }
+        }
+      });
+
+      // 2. Category cards
+      document.querySelectorAll('.cat-card').forEach(card => {
+        const chips = card.querySelectorAll('.token-chip');
+        const hexes = card.querySelectorAll('.hex-item');
+        chips.forEach((chip, i) => {
+          const token = chip.textContent.trim();
+          const val = getComputedStyle(document.body).getPropertyValue(token).trim();
+          if (val && hexes[i]) hexes[i].textContent = val;
+        });
+      });
+
+      // 3. Text & Surface rows
+      document.querySelectorAll('.token-row').forEach(row => {
+        const varEl = row.querySelector('.token-var');
+        if (varEl) {
+          const token = varEl.textContent.trim();
+          const val = getComputedStyle(document.body).getPropertyValue(token).trim();
+          if (val) {
+            const badgeEl = row.querySelector('.token-hex-badge');
+            if (badgeEl) badgeEl.textContent = val;
+          }
+        }
+      });
+    }
+
+    function copyColor(fallbackValue, token, el) {
+      let finalValue = fallbackValue;
+      if (token && token.startsWith('--')) {
+        const val = getComputedStyle(document.body).getPropertyValue(token).trim();
+        if (val) finalValue = val;
+      }
+      navigator.clipboard.writeText(finalValue).catch(() => { });
+      showToast(`Copied: ${token}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll('.ds-section');
+    const navLinks = document.querySelectorAll('.ds-nav a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => {
+        if (window.scrollY + 120 >= s.offsetTop) cur = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+      });
+    });
+
+    // Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-theme');
+
+      if (isDark) {
+        themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
+        localStorage.setItem('ds-theme', 'dark');
+      } else {
+        themeToggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i> Dark Mode';
+        localStorage.setItem('ds-theme', 'light');
+      }
+      updateColorLabels();
+    }
+
+    // Check saved theme on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('ds-theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.body.classList.add('dark-theme');
+        themeToggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
+      }
+      updateColorLabels();
+    });
+  </script>
+</body>
+
+</html>
