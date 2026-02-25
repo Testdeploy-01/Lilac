@@ -275,7 +275,10 @@
           </div>
         </div>
         <div class="header-right">
-          <span class="user-tier premium-tier"><i class="fas fa-crown"></i> PRO</span>
+          <span class="user-tier free-tier">Free</span>
+          <button class="upgrade-btn-sm" id="upgradeHeaderBtn" aria-label="อัปเกรด">
+            <i class="fas fa-bolt"></i> อัปเกรด
+          </button>
 
           <div class="notification-bell" aria-label="การแจ้งเตือน" role="button" tabindex="0">
             <i class="fas fa-bell" aria-hidden="true"></i>
@@ -407,6 +410,10 @@
             <button class="home-qa-chip primary-chip" id="homeQaTalk">
               <i class="fas fa-microphone"></i>
               <span>พูดกับ AI</span>
+            </button>
+            <button class="home-qa-chip brain-dump-chip" id="homeQaBrainDump">
+              <i class="fas fa-bolt"></i>
+              <span>Brain Dump</span>
             </button>
             <button class="home-qa-chip" id="homeQaExpense">
               <i class="fas fa-receipt"></i>
@@ -545,6 +552,79 @@
               </div>
             </div>
           </div>
+
+          <!-- ✦ Calendar Quick Button ✦ -->
+          <div class="cal-quick-btn" id="calQuickBtn">
+            <div class="cal-quick-left">
+              <div class="cal-quick-icon">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <div class="cal-quick-info">
+                <strong>ปฏิทิน</strong>
+                <p id="calQuickSummary">วันนี้มี 3 กิจกรรม</p>
+              </div>
+            </div>
+            <div class="cal-quick-right">
+              <span class="cal-quick-date" id="calQuickDate">25</span>
+              <i class="fas fa-chevron-right cal-quick-arrow"></i>
+            </div>
+          </div>
+
+          <!-- ✦ Full Calendar Overlay ✦ -->
+          <div class="cal-overlay" id="calOverlay" style="display:none;">
+            <div class="cal-overlay-header">
+              <button class="cal-overlay-back" id="calOverlayClose"><i class="fas fa-arrow-left"></i></button>
+              <h3>ปฏิทิน</h3>
+              <span class="ai-badge"><i class="fas fa-circle-dot"></i> มี Event</span>
+            </div>
+            <div class="cal-overlay-body">
+              <div class="mini-cal-card">
+                <div class="mini-cal-nav">
+                  <button class="mini-cal-arrow" id="calPrev"><i class="fas fa-chevron-left"></i></button>
+                  <span class="mini-cal-month" id="calMonthLabel">กุมภาพันธ์ 2569</span>
+                  <button class="mini-cal-arrow" id="calNext"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="mini-cal-grid">
+                  <div class="mini-cal-day-header">อา</div>
+                  <div class="mini-cal-day-header">จ</div>
+                  <div class="mini-cal-day-header">อ</div>
+                  <div class="mini-cal-day-header">พ</div>
+                  <div class="mini-cal-day-header">พฤ</div>
+                  <div class="mini-cal-day-header">ศ</div>
+                  <div class="mini-cal-day-header">ส</div>
+                </div>
+                <div class="mini-cal-days" id="calDays">
+                  <!-- JS will generate day cells here -->
+                </div>
+                <!-- Event detail popup -->
+                <div class="mini-cal-events" id="calEvents" style="display:none;">
+                  <div class="mini-cal-events-header">
+                    <span id="calEventsDate">25 ก.พ.</span>
+                    <button class="mini-cal-events-close" id="calEventsClose"><i class="fas fa-times"></i></button>
+                  </div>
+                  <div class="mini-cal-events-list" id="calEventsList">
+                    <!-- JS will populate events -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ Upsell Banner (Free Users) ✦ -->
+          <div class="upsell-banner" id="upsellBanner">
+            <div class="upsell-glow"></div>
+            <div class="upsell-content">
+              <div class="upsell-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+              <div class="upsell-text">
+                <strong>ปลดล็อก Lilac PLUS</strong>
+                <p>คุยด้วยเสียงไม่อั้น · AI ตอบทันที · สแกนไฟล์ได้</p>
+              </div>
+            </div>
+            <button class="upsell-cta" id="upsellUpgradeBtn">
+              ทดลองฟรี 7 วัน <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+
         </div>
 
       </div>
@@ -625,6 +705,7 @@
               </div>
             </div>
           </div>
+
 
           <!-- ✦ 2.5 Today's Schedule Timeline ✦ -->
           <div class="schedule-section">
@@ -777,6 +858,76 @@
                     <div class="course-fill" style="width:100%"></div>
                   </div>
                   <span class="course-progress-text">1/1 งาน</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ✦ Google Classroom Sync ✦ -->
+          <div class="classroom-sync-section">
+            <div class="section-header-inline">
+              <h3><i class="fab fa-google"></i> Google Classroom</h3>
+              <span class="sync-status-badge" id="syncBadge" style="display:none;"><i class="fas fa-check-circle"></i>
+                Synced</span>
+            </div>
+
+            <!-- Connect Banner -->
+            <div class="classroom-connect-banner" id="classroomBanner">
+              <div class="classroom-banner-icon">
+                <i class="fab fa-google" style="color:#4285F4;font-size:24px;"></i>
+              </div>
+              <div class="classroom-banner-text">
+                <strong>เชื่อมต่อ Google Classroom</strong>
+                <p>ดึงวิชา งาน และประกาศอัตโนมัติ</p>
+              </div>
+              <button class="classroom-connect-btn" id="classroomConnectBtn">
+                <i class="fas fa-link"></i> เชื่อมต่อ
+              </button>
+            </div>
+
+            <!-- Connected State (hidden initially) -->
+            <div class="classroom-connected" id="classroomConnected" style="display:none;">
+              <div class="classroom-sync-info">
+                <i class="fas fa-cloud-arrow-down"></i>
+                <span>ซิงค์ล่าสุด: <strong>5 นาทีที่แล้ว</strong></span>
+                <button class="classroom-resync-btn" id="classroomResync"><i class="fas fa-rotate"></i></button>
+              </div>
+              <div class="classroom-assignments">
+                <div class="classroom-assign-item">
+                  <div class="assign-icon" style="background:#EDE7F6;color:#7E57C2;"><i class="fas fa-file-lines"></i>
+                  </div>
+                  <div class="assign-info">
+                    <strong>วิเคราะห์ผลงานศิลปะยุค Baroque</strong>
+                    <div class="assign-meta">
+                      <span class="assign-course"><i class="fas fa-palette"></i> ประวัติศาสตร์ศิลปะ</span>
+                      <span class="assign-due urgent"><i class="fas fa-clock"></i> พรุ่งนี้ 23:59</span>
+                    </div>
+                  </div>
+                  <span class="assign-status pending"><i class="fas fa-circle"></i></span>
+                </div>
+                <div class="classroom-assign-item">
+                  <div class="assign-icon" style="background:#E3F2FD;color:#1976D2;"><i class="fas fa-calculator"></i>
+                  </div>
+                  <div class="assign-info">
+                    <strong>Problem Set บทที่ 6: อินทิกรัล</strong>
+                    <div class="assign-meta">
+                      <span class="assign-course"><i class="fas fa-square-root-variable"></i> แคลคูลัส 2</span>
+                      <span class="assign-due"><i class="fas fa-clock"></i> 28 ก.พ.</span>
+                    </div>
+                  </div>
+                  <span class="assign-status pending"><i class="fas fa-circle"></i></span>
+                </div>
+                <div class="classroom-assign-item done">
+                  <div class="assign-icon" style="background:#E8F5E9;color:#43A047;"><i class="fas fa-pen-nib"></i>
+                  </div>
+                  <div class="assign-info">
+                    <strong>Essay: My Hometown</strong>
+                    <div class="assign-meta">
+                      <span class="assign-course"><i class="fas fa-language"></i> การเขียนภาษาอังกฤษ</span>
+                      <span class="assign-due done"><i class="fas fa-check"></i> ส่งแล้ว</span>
+                    </div>
+                  </div>
+                  <span class="assign-status done"><i class="fas fa-circle-check"></i></span>
                 </div>
               </div>
             </div>
@@ -1088,7 +1239,7 @@
             <div class="profile-avatar-lg">
               <img src="https://ui-avatars.com/api/?name=U&background=B098EA&color=fff&rounded=true&bold=true&size=200"
                 alt="โปรไฟล์">
-              <span class="profile-pro"><i class="fas fa-crown"></i> PRO</span>
+              <span class="profile-free">Free</span>
             </div>
             <h2 class="profile-name">User Account</h2>
             <p class="profile-email">user@student.ac.th</p>
@@ -1181,9 +1332,24 @@
           </button>
         </div>
 
+        <!-- Voice Timer Bar (Free Users) -->
+        <div class="voice-timer-bar" id="voiceTimerBar">
+          <div class="voice-timer-info">
+            <i class="fas fa-clock"></i>
+            <span>เสียง: <strong id="voiceTimeLeft">12:30</strong> / 15:00 นาที</span>
+          </div>
+          <div class="voice-timer-track">
+            <div class="voice-timer-fill" id="voiceTimerFill" style="width: 83%"></div>
+          </div>
+          <button class="voice-timer-upgrade" id="voiceTimerUpgrade">
+            <i class="fas fa-bolt"></i> ไม่จำกัด
+          </button>
+        </div>
+
         <!-- Suggestion Chips -->
         <div class="ai-suggestions-bar" id="aiSuggestions">
-          <button class="ai-chip" data-msg="วันนี้มีอะไรบ้าง"><i class="fas fa-calendar-day"></i> สรุปวันนี้</button>
+          <button class="ai-chip" data-msg="วันนี้มีอะไรบ้าง"><i class="fas fa-calendar-day"></i>
+            สรุปวันนี้</button>
           <button class="ai-chip" data-msg="เหลือเงินเท่าไหร่"><i class="fas fa-wallet"></i> เช็คงบ</button>
           <button class="ai-chip" data-msg="เตือนส่งงาน พรุ่งนี้"><i class="fas fa-bell"></i> ตั้งเตือน</button>
         </div>
@@ -1194,7 +1360,8 @@
             <div class="ai-avatar"><img src="lilac-logo.svg?v=3" alt="Lilac Logo" class="app-logo-img"></div>
             <div class="message-bubble">
               <div class="message-content">
-                <p><i class="fas fa-hand-sparkles icon-inline"></i> สวัสดีค่ะ! วันนี้มีอะไรให้ Lilac ช่วยจัดการไหมคะ?
+                <p><i class="fas fa-hand-sparkles icon-inline"></i> สวัสดีค่ะ! วันนี้มีอะไรให้ Lilac
+                  ช่วยจัดการไหมคะ?
                 </p>
               </div>
               <div class="ai-msg-actions">
@@ -1406,6 +1573,97 @@
           </div>
           <button class="primary-btn mt-15 save-setup-btn" data-modal="toneSetupModal">บันทึกสไตล์</button>
         </div>
+      </div>
+
+      <!-- ============================================ -->
+      <!--          Upgrade Popup (Free → PLUS)         -->
+      <!-- ============================================ -->
+      <div class="upgrade-popup-backdrop" id="upgradeBackdrop"></div>
+      <div class="upgrade-popup" id="upgradePopup">
+        <button class="upgrade-popup-close" id="upgradePopupClose"><i class="fas fa-times"></i></button>
+        <div class="upgrade-popup-header">
+          <div class="upgrade-logo-wrap">
+            <img src="lilac-logo.svg?v=3" alt="Lilac" class="app-logo-img">
+          </div>
+          <h2>ปลดล็อก <span class="plus-text">Lilac PLUS</span></h2>
+          <p>ผู้ช่วย AI ที่ทำงานให้คุณแบบเต็มพิกัด</p>
+        </div>
+
+        <!-- Feature Comparison -->
+        <div class="upgrade-features">
+          <div class="upgrade-feature-item">
+            <div class="uf-icon"><i class="fas fa-microphone"></i></div>
+            <div class="uf-text">
+              <strong>คุยด้วยเสียงไม่จำกัด</strong>
+              <span>Free จำกัด 15 นาที/วัน</span>
+            </div>
+            <div class="uf-check"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="upgrade-feature-item">
+            <div class="uf-icon"><i class="fas fa-bolt"></i></div>
+            <div class="uf-text">
+              <strong>AI ตอบทันทีลัดคิว</strong>
+              <span>ไม่ต้องรอ 5-10 วินาที</span>
+            </div>
+            <div class="uf-check"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="upgrade-feature-item">
+            <div class="uf-icon"><i class="fas fa-camera"></i></div>
+            <div class="uf-text">
+              <strong>สแกนรูป / อัปโหลด PDF</strong>
+              <span>สแกนสลิป ชีทเรียน ได้ไม่อั้น</span>
+            </div>
+            <div class="uf-check"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="upgrade-feature-item">
+            <div class="uf-icon"><i class="fas fa-brain"></i></div>
+            <div class="uf-text">
+              <strong>Smart Recall & Auto-Link</strong>
+              <span>AI เชื่อมโยงข้อมูล + เตือนตามบริบท</span>
+            </div>
+            <div class="uf-check"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="upgrade-feature-item">
+            <div class="uf-icon"><i class="fas fa-inbox"></i></div>
+            <div class="uf-text">
+              <strong>Brain Dump Digest</strong>
+              <span>AI ย่อยข้อมูลให้ทุกสิ้นวัน</span>
+            </div>
+            <div class="uf-check"><i class="fas fa-check-circle"></i></div>
+          </div>
+          <div class="upgrade-feature-item">
+            <div class="uf-icon"><i class="fas fa-ban"></i></div>
+            <div class="uf-text">
+              <strong>ไม่มีโฆษณา 100%</strong>
+              <span>ประสบการณ์ใช้งานสะอาดตา</span>
+            </div>
+            <div class="uf-check"><i class="fas fa-check-circle"></i></div>
+          </div>
+        </div>
+
+        <!-- Pricing Options -->
+        <div class="upgrade-pricing">
+          <div class="price-option">
+            <span class="price-period">รายเดือน</span>
+            <span class="price-amount">฿59<small>/เดือน</small></span>
+          </div>
+          <div class="price-option best-value">
+            <span class="price-badge">คุ้มสุด</span>
+            <span class="price-period">รายเทอม</span>
+            <span class="price-amount">฿199<small>/4 เดือน</small></span>
+            <span class="price-save">ประหยัด 15%</span>
+          </div>
+          <div class="price-option">
+            <span class="price-period">รายปี</span>
+            <span class="price-amount">฿590<small>/ปี</small></span>
+            <span class="price-save">ประหยัด 16%</span>
+          </div>
+        </div>
+
+        <button class="upgrade-cta-btn" id="upgradeCta">
+          <i class="fas fa-wand-magic-sparkles"></i> เริ่มทดลองใช้ฟรี 7 วัน
+        </button>
+        <p class="upgrade-note">ยกเลิกได้ตลอดเวลา · ไม่มีค่าใช้จ่ายในช่วงทดลอง</p>
       </div>
 
     </div><!-- /app-main -->

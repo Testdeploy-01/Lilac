@@ -10401,3 +10401,1172 @@ body.dark-theme .card-undo-btn {
         padding: 0;
     }
 }
+
+/* ============================================================ */
+/*     ✦ MINI CALENDAR ✦                                        */
+/* ============================================================ */
+.mini-cal-section {
+    margin: 0 16px 20px;
+}
+
+.mini-cal-card {
+    background: var(--bg-card, white);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid rgba(176, 152, 234, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.mini-cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.mini-cal-month {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main, #1a1a2e);
+}
+
+.mini-cal-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(176, 152, 234, 0.2);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--primary);
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.mini-cal-arrow:hover {
+    background: var(--primary-ultra-light);
+    border-color: var(--primary);
+}
+
+.mini-cal-grid,
+.mini-cal-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    text-align: center;
+}
+
+.mini-cal-day-header {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted, #9e9bb8);
+    padding: 4px 0;
+}
+
+.mini-cal-day {
+    position: relative;
+    font-size: 12px;
+    padding: 6px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--text-main, #1a1a2e);
+    transition: all 0.15s;
+    font-weight: 400;
+}
+
+.mini-cal-day:hover {
+    background: var(--primary-ultra-light);
+}
+
+.mini-cal-day.today {
+    background: var(--primary);
+    color: white;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.mini-cal-day.other-month {
+    color: var(--text-muted, #ccc);
+    opacity: 0.4;
+}
+
+.mini-cal-day.selected {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.mini-cal-day.today.selected {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.mini-cal-dots {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mini-cal-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
+.mini-cal-dot.study {
+    background: var(--primary);
+}
+
+.mini-cal-dot.urgent {
+    background: #E53935;
+}
+
+.mini-cal-dot.lifestyle {
+    background: #43A047;
+}
+
+.mini-cal-events {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(176, 152, 234, 0.12);
+    animation: fadeSlideUp 0.2s ease;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mini-cal-events-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main, #1a1a2e);
+}
+
+.mini-cal-events-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+}
+
+.mini-cal-event-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--primary-ultra-light);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.mini-cal-event-item i {
+    font-size: 13px;
+    width: 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.mini-cal-event-item .evt-text {
+    flex: 1;
+    font-weight: 500;
+    color: var(--text-main, #1a1a2e);
+}
+
+.mini-cal-event-item .evt-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* --- Calendar Quick Button (Home Tab) --- */
+.cal-quick-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 16px 20px;
+    padding: 14px 16px;
+    background: white;
+    border-radius: 14px;
+    border: 1px solid rgba(176, 152, 234, 0.12);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.cal-quick-btn:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(176, 152, 234, 0.15);
+}
+
+.cal-quick-btn:active {
+    transform: scale(0.98);
+}
+
+.cal-quick-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cal-quick-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #EDE7F6, #D1C4E9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.cal-quick-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main, #1a1a2e);
+    margin-bottom: 2px;
+}
+
+.cal-quick-info p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.cal-quick-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-quick-date {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cal-quick-arrow {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* --- Calendar Full-Screen Overlay --- */
+.cal-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-main, #F8F5FF);
+    z-index: 200;
+    border-radius: 48px;
+    overflow: hidden;
+    animation: calSlideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes calSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.cal-overlay-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 50px 20px 16px;
+}
+
+.cal-overlay-header h3 {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main, #1a1a2e);
+    margin: 0;
+}
+
+.cal-overlay-back {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(176, 152, 234, 0.2);
+    background: transparent;
+    color: var(--primary-dark);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.cal-overlay-back:hover {
+    background: var(--primary-ultra-light);
+    border-color: var(--primary);
+}
+
+.cal-overlay-body {
+    padding: 0 16px 24px;
+    overflow-y: auto;
+    max-height: calc(100% - 100px);
+}
+
+.cal-overlay-body .mini-cal-card {
+    border: none;
+    box-shadow: none;
+    padding: 16px 0;
+}
+
+/* --- Dark Mode: Calendar Quick Button --- */
+body.dark-theme .cal-quick-btn {
+    background: rgba(30, 26, 46, 0.8);
+    border-color: rgba(176, 152, 234, 0.1);
+}
+
+body.dark-theme .cal-quick-info strong {
+    color: #e8e4f0;
+}
+
+body.dark-theme .cal-quick-icon {
+    background: linear-gradient(135deg, rgba(126, 87, 194, 0.2), rgba(176, 152, 234, 0.15));
+}
+
+body.dark-theme .cal-overlay {
+    background: #1a1a2e;
+}
+
+body.dark-theme .cal-overlay-header h3 {
+    color: #e8e4f0;
+}
+
+/* ============================================================ */
+/*     ✦ GOOGLE CLASSROOM SYNC ✦                                */
+/* ============================================================ */
+.classroom-sync-section {
+    margin: 0 16px 20px;
+}
+
+.sync-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #43A047;
+    background: #E8F5E9;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+.classroom-connect-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(135deg, #E8EAF6, #EDE7F6);
+    border-radius: 16px;
+    border: 1.5px dashed rgba(66, 133, 244, 0.3);
+}
+
+.classroom-banner-icon {
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    flex-shrink: 0;
+}
+
+.classroom-banner-text {
+    flex: 1;
+}
+
+.classroom-banner-text strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text-main, #1a1a2e);
+    margin-bottom: 2px;
+}
+
+.classroom-banner-text p {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.classroom-connect-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: none;
+    background: #4285F4;
+    color: white;
+    font-family: 'Kanit', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.classroom-connect-btn:hover {
+    background: #3367D6;
+    transform: translateY(-1px);
+}
+
+.classroom-connected {
+    animation: fadeSlideUp 0.3s ease;
+}
+
+.classroom-sync-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: rgba(67, 160, 71, 0.06);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.classroom-sync-info i {
+    color: #43A047;
+    font-size: 14px;
+}
+
+.classroom-resync-btn {
+    margin-left: auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(67, 160, 71, 0.2);
+    background: transparent;
+    color: #43A047;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.classroom-resync-btn:hover {
+    background: rgba(67, 160, 71, 0.1);
+}
+
+.classroom-assignments {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.classroom-assign-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--bg-card, white);
+    border-radius: 12px;
+    border: 1px solid rgba(176, 152, 234, 0.1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+    transition: all 0.2s;
+}
+
+.classroom-assign-item:hover {
+    border-color: var(--primary);
+    transform: translateX(2px);
+}
+
+.classroom-assign-item.done {
+    opacity: 0.65;
+}
+
+.assign-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.assign-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.assign-info strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main, #1a1a2e);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.assign-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 11px;
+}
+
+.assign-course {
+    color: var(--text-muted);
+}
+
+.assign-course i {
+    margin-right: 3px;
+    font-size: 10px;
+}
+
+.assign-due {
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.assign-due.urgent {
+    color: #E53935;
+    font-weight: 600;
+}
+
+.assign-due.done {
+    color: #43A047;
+    font-weight: 600;
+}
+
+.assign-status {
+    font-size: 10px;
+    flex-shrink: 0;
+}
+
+.assign-status.pending {
+    color: #FF9800;
+}
+
+.assign-status.done {
+    color: #43A047;
+}
+
+/* ============================================================ */
+/*     ✦ SUBSCRIPTION UI: FREE / PLUS TIERS ✦                    */
+/* ============================================================ */
+
+/* --- Free Tier Badge (Header) --- */
+.user-tier.free-tier {
+    font-size: 10px;
+    font-weight: 600;
+    color: #7B61C4;
+    background: var(--primary-light);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+}
+
+/* --- Upgrade Button (Header) --- */
+.upgrade-btn-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: none;
+    background: linear-gradient(135deg, #FFD54F, #FFB300);
+    color: #5D4037;
+    font-family: 'Kanit', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(255, 179, 0, 0.3);
+    animation: subtlePulse 3s ease-in-out infinite;
+}
+
+.upgrade-btn-sm:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(255, 179, 0, 0.4);
+}
+
+@keyframes subtlePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 2px 8px rgba(255, 179, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 2px 14px rgba(255, 179, 0, 0.5);
+    }
+}
+
+/* --- Brain Dump Chip --- */
+.home-qa-chip.brain-dump-chip {
+    background: linear-gradient(135deg, #EDE7F6, #D1C4E9);
+    border-color: rgba(126, 87, 194, 0.2);
+    color: #5E35B1;
+}
+
+.home-qa-chip.brain-dump-chip i {
+    color: #7E57C2;
+}
+
+/* --- Profile Free Badge --- */
+.profile-free {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    background: var(--primary-light);
+    color: #7B61C4;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Voice Timer Bar (AI popup) --- */
+.voice-timer-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.08), rgba(255, 179, 0, 0.05));
+    border-bottom: 1px solid rgba(255, 179, 0, 0.15);
+    font-size: 11px;
+    color: #5D4037;
+}
+
+.voice-timer-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.voice-timer-info i {
+    color: #FFB300;
+    font-size: 12px;
+}
+
+.voice-timer-info span {
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.voice-timer-track {
+    width: 60px;
+    height: 5px;
+    background: rgba(255, 179, 0, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.voice-timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #43A047, #FFB300);
+    border-radius: 10px;
+    transition: width 1s linear;
+}
+
+.voice-timer-upgrade {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #FFD54F, #FFB300);
+    color: #5D4037;
+    font-family: 'Kanit', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.voice-timer-upgrade:hover {
+    transform: scale(1.05);
+}
+
+/* --- Upsell Banner (Home Tab) --- */
+.upsell-banner {
+    position: relative;
+    margin: 4px 16px 20px;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #7E57C2, #B39DDB, #9575CD);
+    background-size: 200% 200%;
+    animation: upsellGradient 4s ease infinite;
+    color: white;
+    overflow: hidden;
+}
+
+@keyframes upsellGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.upsell-glow {
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+.upsell-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+.upsell-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    backdrop-filter: blur(8px);
+}
+
+.upsell-text strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.upsell-text p {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.85;
+    line-height: 1.4;
+}
+
+.upsell-cta {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #5E35B1;
+    font-family: 'Kanit', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    z-index: 1;
+}
+
+.upsell-cta:hover {
+    background: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.upsell-cta i {
+    margin-left: 6px;
+}
+
+/* ============================================================ */
+/*     ✦ UPGRADE POPUP ✦                                         */
+/* ============================================================ */
+.upgrade-popup-backdrop {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 500;
+    border-radius: 48px;
+    backdrop-filter: blur(4px);
+}
+
+.upgrade-popup-backdrop.open {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+.upgrade-popup {
+    display: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 88%;
+    background: var(--bg-card, white);
+    border-radius: 24px 24px 48px 48px;
+    z-index: 510;
+    overflow-y: auto;
+    padding: 24px 20px 32px;
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.2);
+}
+
+.upgrade-popup.open {
+    display: block;
+    animation: slideUp 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.upgrade-popup-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(176, 152, 234, 0.2);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    z-index: 2;
+}
+
+.upgrade-popup-close:hover {
+    background: var(--primary-ultra-light);
+    color: var(--primary-dark);
+}
+
+/* --- Popup Header --- */
+.upgrade-popup-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.upgrade-logo-wrap {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #EDE7F6, #D1C4E9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.upgrade-popup-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 4px;
+}
+
+.plus-text {
+    background: linear-gradient(135deg, #7E57C2, #B39DDB);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.upgrade-popup-header p {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* --- Feature List --- */
+.upgrade-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 20px;
+}
+
+.upgrade-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(176, 152, 234, 0.08);
+}
+
+.upgrade-feature-item:last-child {
+    border-bottom: none;
+}
+
+.uf-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--primary-ultra-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.uf-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.uf-text strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 1px;
+}
+
+.uf-text span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.uf-check {
+    color: #43A047;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+/* --- Pricing Options --- */
+.upgrade-pricing {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.price-option {
+    flex: 1;
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(176, 152, 234, 0.15);
+    background: var(--bg-card, white);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.price-option:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.price-option.best-value {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #F3E5F5, #EDE7F6);
+    box-shadow: 0 4px 16px rgba(126, 87, 194, 0.15);
+}
+
+.price-badge {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(135deg, #7E57C2, #9575CD);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.price-period {
+    display: block;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 500;
+}
+
+.price-amount {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+.price-amount small {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+.price-save {
+    display: block;
+    font-size: 9.5px;
+    color: #43A047;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+/* --- CTA Button --- */
+.upgrade-cta-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #7E57C2, #9575CD);
+    color: white;
+    font-family: 'Kanit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 16px rgba(126, 87, 194, 0.3);
+}
+
+.upgrade-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(126, 87, 194, 0.4);
+}
+
+.upgrade-cta-btn:active {
+    transform: scale(0.98);
+}
+
+.upgrade-cta-btn i {
+    margin-right: 6px;
+}
+
+.upgrade-note {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 10px;
+}
+
+/* --- Dark Mode: Subscription UI --- */
+body.dark-theme .user-tier.free-tier {
+    background: rgba(176, 152, 234, 0.15);
+    color: #B39DDB;
+}
+
+body.dark-theme .voice-timer-bar {
+    background: linear-gradient(135deg, rgba(255, 213, 79, 0.05), rgba(255, 179, 0, 0.03));
+    border-bottom-color: rgba(255, 179, 0, 0.1);
+    color: #FFD54F;
+}
+
+body.dark-theme .upsell-banner {
+    background: linear-gradient(135deg, #4A148C, #7B1FA2, #6A1B9A);
+}
+
+body.dark-theme .upgrade-popup {
+    background: #1e1a2e;
+}
+
+body.dark-theme .upgrade-popup-header h2 {
+    color: #e8e4f0;
+}
+
+body.dark-theme .uf-text strong {
+    color: #e8e4f0;
+}
+
+body.dark-theme .price-option {
+    background: rgba(30, 26, 46, 0.8);
+    border-color: rgba(176, 152, 234, 0.15);
+}
+
+body.dark-theme .price-option.best-value {
+    background: rgba(126, 87, 194, 0.15);
+    border-color: var(--primary);
+}
+
+body.dark-theme .price-amount {
+    color: #e8e4f0;
+}
+
+body.dark-theme .profile-free {
+    background: rgba(176, 152, 234, 0.15);
+    color: #B39DDB;
+}

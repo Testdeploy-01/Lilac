@@ -1120,6 +1120,241 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // ============================================================
+    //     ✦ MINI CALENDAR ✦
+    // ============================================================
+    const calDays = document.getElementById('calDays');
+    const calMonthLabel = document.getElementById('calMonthLabel');
+    const calPrev = document.getElementById('calPrev');
+    const calNext = document.getElementById('calNext');
+    const calEvents = document.getElementById('calEvents');
+    const calEventsDate = document.getElementById('calEventsDate');
+    const calEventsList = document.getElementById('calEventsList');
+    const calEventsClose = document.getElementById('calEventsClose');
+
+    const thaiMonths = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    const thaiMonthsShort = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+
+    let calMonth = new Date().getMonth();
+    let calYear = new Date().getFullYear();
+    let calSelected = null;
+
+    // Sample events data (key: "YYYY-M-D")
+    const calEventData = {};
+    const today = new Date();
+    const td = `${today.getFullYear()}-${today.getMonth()}-${today.getDate()}`;
+    calEventData[td] = [
+        { icon: 'fa-graduation-cap', text: 'เรียน ประวัติศาสตร์ศิลปะ', time: '10:00', type: 'study' },
+        { icon: 'fa-file-lines', text: 'ส่งรายงาน Renaissance', time: '18:00', type: 'urgent' },
+        { icon: 'fa-bolt', text: 'จ่ายบิลค่าไฟ', time: '23:59', type: 'lifestyle' }
+    ];
+    // Tomorrow
+    const tmr = new Date(today); tmr.setDate(tmr.getDate() + 1);
+    const tmrKey = `${tmr.getFullYear()}-${tmr.getMonth()}-${tmr.getDate()}`;
+    calEventData[tmrKey] = [
+        { icon: 'fa-user-group', text: 'นัดเพื่อนทำงานกลุ่ม', time: '18:00', type: 'study' },
+        { icon: 'fa-square-root-variable', text: 'แคลคูลัส 2', time: '13:00', type: 'study' }
+    ];
+    // Day after tomorrow
+    const dat = new Date(today); dat.setDate(dat.getDate() + 2);
+    const datKey = `${dat.getFullYear()}-${dat.getMonth()}-${dat.getDate()}`;
+    calEventData[datKey] = [
+        { icon: 'fa-book', text: 'สอบ แคลคูลัส 2 (บทที่ 4-5)', time: '09:00', type: 'urgent' }
+    ];
+    // 5 days later
+    const future = new Date(today); future.setDate(future.getDate() + 5);
+    const fKey = `${future.getFullYear()}-${future.getMonth()}-${future.getDate()}`;
+    calEventData[fKey] = [
+        { icon: 'fa-heart', text: 'วันเกิดแม่', time: 'ทั้งวัน', type: 'lifestyle' }
+    ];
+
+    function renderCalendar() {
+        if (!calDays) return;
+        calDays.innerHTML = '';
+        calMonthLabel.textContent = `${thaiMonths[calMonth]} ${calYear + 543}`;
+
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const daysInPrevMonth = new Date(calYear, calMonth, 0).getDate();
+        const todayDate = new Date();
+
+        // Previous month trailing days
+        for (let i = firstDay - 1; i >= 0; i--) {
+            const d = document.createElement('div');
+            d.className = 'mini-cal-day other-month';
+            d.textContent = daysInPrevMonth - i;
+            calDays.appendChild(d);
+        }
+
+        // Current month days
+        for (let day = 1; day <= daysInMonth; day++) {
+            const d = document.createElement('div');
+            d.className = 'mini-cal-day';
+            d.textContent = day;
+
+            // Check if today
+            if (day === todayDate.getDate() && calMonth === todayDate.getMonth() && calYear === todayDate.getFullYear()) {
+                d.classList.add('today');
+            }
+
+            // Check for events
+            const key = `${calYear}-${calMonth}-${day}`;
+            if (calEventData[key]) {
+                const dots = document.createElement('div');
+                dots.className = 'mini-cal-dots';
+                const types = [...new Set(calEventData[key].map(e => e.type))];
+                types.forEach(t => {
+                    const dot = document.createElement('div');
+                    dot.className = `mini-cal-dot ${t}`;
+                    dots.appendChild(dot);
+                });
+                d.appendChild(dots);
+                d.style.paddingBottom = '10px';
+            }
+
+            // Click handler
+            d.addEventListener('click', () => {
+                calDays.querySelectorAll('.mini-cal-day').forEach(dd => dd.classList.remove('selected'));
+                d.classList.add('selected');
+                calSelected = key;
+                showCalEvents(key, day);
+            });
+
+            calDays.appendChild(d);
+        }
+
+        // Next month leading days
+        const totalCells = firstDay + daysInMonth;
+        const remaining = (7 - (totalCells % 7)) % 7;
+        for (let i = 1; i <= remaining; i++) {
+            const d = document.createElement('div');
+            d.className = 'mini-cal-day other-month';
+            d.textContent = i;
+            calDays.appendChild(d);
+        }
+    }
+
+    function showCalEvents(key, day) {
+        if (!calEvents) return;
+        const events = calEventData[key];
+        if (!events || events.length === 0) {
+            calEvents.style.display = 'none';
+            return;
+        }
+        calEvents.style.display = 'block';
+        calEventsDate.textContent = `${day} ${thaiMonthsShort[calMonth]}`;
+        calEventsList.innerHTML = events.map(e =>
+            `<div class="mini-cal-event-item">
+                <i class="fas ${e.icon}" style="color:${e.type === 'urgent' ? '#E53935' : e.type === 'lifestyle' ? '#43A047' : 'var(--primary)'}"></i>
+                <span class="evt-text">${e.text}</span>
+                <span class="evt-time">${e.time}</span>
+            </div>`
+        ).join('');
+    }
+
+    if (calPrev) calPrev.addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        calEvents.style.display = 'none';
+        renderCalendar();
+    });
+
+    if (calNext) calNext.addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        calEvents.style.display = 'none';
+        renderCalendar();
+    });
+
+    if (calEventsClose) calEventsClose.addEventListener('click', () => {
+        calEvents.style.display = 'none';
+        calDays.querySelectorAll('.mini-cal-day').forEach(dd => dd.classList.remove('selected'));
+    });
+
+    renderCalendar();
+
+    // ============================================================
+    //     ✦ CALENDAR OVERLAY OPEN/CLOSE ✦
+    // ============================================================
+    const calQuickBtn = document.getElementById('calQuickBtn');
+    const calOverlay = document.getElementById('calOverlay');
+    const calOverlayClose = document.getElementById('calOverlayClose');
+    const calQuickDate = document.getElementById('calQuickDate');
+    const calQuickSummary = document.getElementById('calQuickSummary');
+
+    // Set today's date on the quick button
+    if (calQuickDate) {
+        calQuickDate.textContent = new Date().getDate();
+    }
+
+    // Set event count summary
+    if (calQuickSummary) {
+        const todayKey = `${today.getFullYear()}-${today.getMonth()}-${today.getDate()}`;
+        const todayEvents = calEventData[todayKey];
+        if (todayEvents && todayEvents.length > 0) {
+            calQuickSummary.textContent = `วันนี้มี ${todayEvents.length} กิจกรรม`;
+        } else {
+            calQuickSummary.textContent = 'ไม่มีกิจกรรมวันนี้';
+        }
+    }
+
+    // Open overlay
+    if (calQuickBtn && calOverlay) {
+        calQuickBtn.addEventListener('click', () => {
+            calOverlay.style.display = 'block';
+            renderCalendar();
+        });
+    }
+
+    // Close overlay
+    if (calOverlayClose && calOverlay) {
+        calOverlayClose.addEventListener('click', () => {
+            calOverlay.style.display = 'none';
+        });
+    }
+
+    // ============================================================
+    //     ✦ GOOGLE CLASSROOM SYNC ✦
+    // ============================================================
+    const classroomBanner = document.getElementById('classroomBanner');
+    const classroomConnected = document.getElementById('classroomConnected');
+    const classroomConnectBtn = document.getElementById('classroomConnectBtn');
+    const syncBadge = document.getElementById('syncBadge');
+    const classroomResync = document.getElementById('classroomResync');
+
+    if (classroomConnectBtn) {
+        classroomConnectBtn.addEventListener('click', () => {
+            classroomConnectBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> กำลังเชื่อมต่อ...';
+            classroomConnectBtn.disabled = true;
+            setTimeout(() => {
+                classroomBanner.style.display = 'none';
+                classroomConnected.style.display = 'block';
+                if (syncBadge) syncBadge.style.display = 'inline-flex';
+                showToast('เชื่อมต่อ Google Classroom สำเร็จ!');
+            }, 1500);
+        });
+    }
+
+    if (classroomResync) {
+        classroomResync.addEventListener('click', () => {
+            classroomResync.classList.add('fa-spin');
+            setTimeout(() => {
+                classroomResync.classList.remove('fa-spin');
+                showToast('ซิงค์ข้อมูลเรียบร้อย!');
+            }, 1200);
+        });
+    }
+
+
+
+    // Done
+    if (fcDone) {
+        fcDone.addEventListener('click', () => {
+            fcModal.style.display = 'none';
+            showToast('ดีมาก! เก็บผลคะแนนเรียบร้อย 🎉');
+        });
+    }
+
 });
 
 
@@ -1166,5 +1401,162 @@ document.addEventListener('DOMContentLoaded', () => {
     // Demo: expose for manual testing
     window.showErrorBanner = showBanner;
     window.hideErrorBanner = hideBanner;
+})();
+
+/* ============================================================ */
+/*     ✦ SUBSCRIPTION UI: UPGRADE POPUP & INTERACTIONS ✦         */
+/* ============================================================ */
+(function () {
+    const upgradePopup = document.getElementById('upgradePopup');
+    const upgradeBackdrop = document.getElementById('upgradeBackdrop');
+    const upgradePopupClose = document.getElementById('upgradePopupClose');
+    const upgradeHeaderBtn = document.getElementById('upgradeHeaderBtn');
+    const upsellUpgradeBtn = document.getElementById('upsellUpgradeBtn');
+    const voiceTimerUpgrade = document.getElementById('voiceTimerUpgrade');
+    const upgradeCta = document.getElementById('upgradeCta');
+    const brainDumpBtn = document.getElementById('homeQaBrainDump');
+
+    function openUpgradePopup() {
+        if (upgradePopup) upgradePopup.classList.add('open');
+        if (upgradeBackdrop) upgradeBackdrop.classList.add('open');
+    }
+
+    function closeUpgradePopup() {
+        if (upgradePopup) upgradePopup.classList.remove('open');
+        if (upgradeBackdrop) upgradeBackdrop.classList.remove('open');
+    }
+
+    // Open popup from various buttons
+    if (upgradeHeaderBtn) upgradeHeaderBtn.addEventListener('click', openUpgradePopup);
+    if (upsellUpgradeBtn) upsellUpgradeBtn.addEventListener('click', openUpgradePopup);
+    if (voiceTimerUpgrade) voiceTimerUpgrade.addEventListener('click', openUpgradePopup);
+
+    // Close popup
+    if (upgradePopupClose) upgradePopupClose.addEventListener('click', closeUpgradePopup);
+    if (upgradeBackdrop) upgradeBackdrop.addEventListener('click', closeUpgradePopup);
+
+    // CTA button → show toast and close
+    if (upgradeCta) {
+        upgradeCta.addEventListener('click', () => {
+            closeUpgradePopup();
+            // Show toast
+            const toast = document.getElementById('toastNotif');
+            const toastText = document.getElementById('toastText');
+            if (toastText) toastText.textContent = '🎉 เริ่มทดลองใช้ Lilac PLUS ฟรี 7 วัน!';
+            if (toast) {
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+        });
+    }
+
+    // Pricing option selection
+    document.querySelectorAll('.price-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+            document.querySelectorAll('.price-option').forEach(o => o.style.borderColor = '');
+            opt.style.borderColor = 'var(--primary)';
+        });
+    });
+
+    // Brain Dump button → open AI popup with Brain Dump placeholder
+    if (brainDumpBtn) {
+        brainDumpBtn.addEventListener('click', () => {
+            if (typeof openAiPopup === 'function') {
+                openAiPopup();
+                setTimeout(() => {
+                    const userInput = document.getElementById('userInput');
+                    if (userInput) {
+                        userInput.focus();
+                        userInput.placeholder = '💭 เทความคิดลงมาเลย พิมพ์หรือพูดอะไรก็ได้...';
+                    }
+                }, 300);
+            }
+        });
+    }
+
+    // Expose for manual testing
+    window.openUpgradePopup = openUpgradePopup;
+    window.closeUpgradePopup = closeUpgradePopup;
+
+    // --- Voice Timer Simulation ---
+    let voiceSecondsLeft = 12 * 60 + 30; // 12:30
+    const totalVoiceSeconds = 15 * 60;
+    const timeLeftEl = document.getElementById('voiceTimeLeft');
+    const timerFillEl = document.getElementById('voiceTimerFill');
+    let timerInterval = null;
+
+    function formatTime(s) {
+        const m = Math.floor(s / 60);
+        const sec = s % 60;
+        return `${m}:${sec.toString().padStart(2, '0')}`;
+    }
+
+    function startVoiceTimer() {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+            if (voiceSecondsLeft > 0) {
+                voiceSecondsLeft--;
+                if (timeLeftEl) timeLeftEl.textContent = formatTime(voiceSecondsLeft);
+                if (timerFillEl) {
+                    const percent = (voiceSecondsLeft / totalVoiceSeconds) * 100;
+                    timerFillEl.style.width = `${percent}%`;
+
+                    // Warning colors
+                    if (percent < 20) timerFillEl.style.background = '#E53935';
+                    else if (percent < 50) timerFillEl.style.background = '#FFB300';
+                }
+            } else {
+                stopVoiceTimer();
+                showToast('โควต้าเสียงหมดแล้วค่ะ อัปเกรดเพื่อคุยต่อได้ทันที!');
+            }
+        }, 1000);
+    }
+
+    function stopVoiceTimer() {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    // Link timer to AI Popup visibility
+    const aiPopup = document.getElementById('aiPopup');
+    const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+            if (mutation.attributeName === 'class') {
+                if (aiPopup.classList.contains('open')) {
+                    startVoiceTimer();
+                } else {
+                    stopVoiceTimer();
+                }
+            }
+        });
+    });
+    if (aiPopup) observer.observe(aiPopup, { attributes: true });
+
+    // --- Mock Upgrade to PLUS ---
+    if (upgradeCta) {
+        const origCtaClick = upgradeCta.onclick; // catch existing if any
+        upgradeCta.addEventListener('click', () => {
+            // Transform UI to PLUS
+            document.querySelectorAll('.user-tier.free-tier').forEach(el => {
+                el.className = 'user-tier premium-tier';
+                el.innerHTML = '<i class="fas fa-crown"></i> PLUS';
+            });
+            document.querySelectorAll('.profile-free').forEach(el => {
+                el.className = 'profile-pro';
+                el.innerHTML = '<i class="fas fa-crown"></i> PLUS';
+            });
+
+            // Remove limits/banners
+            const timerBar = document.getElementById('voiceTimerBar');
+            if (timerBar) timerBar.style.display = 'none';
+            const upsellBanner = document.getElementById('upsellBanner');
+            if (upsellBanner) upsellBanner.style.display = 'none';
+            const upgradeHeaderBtn = document.getElementById('upgradeHeaderBtn');
+            if (upgradeHeaderBtn) upgradeHeaderBtn.style.display = 'none';
+
+            stopVoiceTimer();
+            showToast('ยินดีต้อนรับสู่ Lilac PLUS! ✨');
+        });
+    }
 })();
 
